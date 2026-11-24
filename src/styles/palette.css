@@ -1,0 +1,96 @@
+/* ---------- Paleta de comandos (cmdk) ----------
+   Só tokens da folha do site: a paleta tem que acompanhar a troca de tema sem
+   uma segunda paleta de cor. */
+
+.palette {
+  position: fixed;
+  z-index: 200;
+  top: 12vh;
+  left: 50%;
+  translate: -50% 0;
+  width: min(560px, calc(100vw - 32px));
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.18);
+  font-family: var(--sans);
+}
+
+/* O cmdk renderiza o overlay do Radix como irmão com este data-attribute. */
+[cmdk-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: 199;
+  background: rgb(0 0 0 / 0.4);
+}
+
+.palette [cmdk-input] {
+  width: 100%;
+  padding: 16px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font: 400 1rem var(--sans);
+}
+.palette [cmdk-input]:focus {
+  outline: 0;
+}
+.palette [cmdk-input]::placeholder {
+  color: var(--muted);
+}
+
+.palette [cmdk-list] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+}
+
+.palette [cmdk-group-heading] {
+  font: 600 0.72rem var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  padding: 12px 10px 6px;
+}
+
+.palette [cmdk-item] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* 44px de alvo, a mesma folga que a WCAG 2.5.8 pede nos outros controles. */
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.palette [cmdk-item] svg {
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+  flex: none;
+}
+.palette [cmdk-item][data-selected="true"] {
+  background: var(--accent-soft);
+}
+.palette [cmdk-item][data-selected="true"] svg {
+  color: var(--text);
+}
+
+.palette [cmdk-empty] {
+  padding: 24px 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palette {
+    animation: none;
+  }
+}

@@ -1,2 +1,14 @@
 /foundation
 /.claude
+
+# Next.js
+/node_modules
+/.next
+/out
+/.turbo
+next-env.d.ts
+*.tsbuildinfo
+
+# Build e ferramentas
+/.eslintcache
+/storybook-static

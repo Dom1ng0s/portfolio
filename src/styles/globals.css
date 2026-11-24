@@ -1,0 +1,40 @@
+/* Tailwind sem o Preflight.
+   O site.css é a folha original, escrita à mão, com um sistema de tokens em
+   duas camadas. O reset do Tailwind zera margem de heading, bullet de lista e
+   borda — coisas que o site.css conta como padrão do navegador — então aqui só
+   entram o tema e as utilities. Importar as camadas uma a uma, em vez de
+   "tailwindcss" inteiro, é a forma documentada de pular o Preflight na v4. */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Animações utilitárias que os componentes copiados do shadcn/ui esperam. */
+@import "tw-animate-css";
+
+/* daisyUI.
+   `prefix: d-` não é enfeite. A folha do site usa nomes genéricos — .btn,
+   .card, .card-body, .timeline — e o daisyUI tem componentes com esses mesmos
+   nomes. O caso que apareceu: o .timeline do daisyUI é horizontal
+   (grid-auto-flow: column), o .timeline do site nunca declara `display`, e a
+   linha do tempo da home virou uma faixa de 3413px de largura. Com prefixo,
+   nenhuma classe do daisyUI pode mais colidir com a do site.
+
+   `exclude: reset, rootcolor` pelo mesmo motivo do Preflight: o reset e o
+   background no :root sobrescreveriam a base do site.
+
+   Os temas se chamam light e dark de propósito — o daisyUI também lê
+   data-theme, o mesmo atributo que o botão de tema do site já troca, então as
+   duas paletas viram uma só. Os tokens do daisyUI são todos --color-*, sem
+   colisão com os --bg / --text / --accent da folha original. */
+@plugin "daisyui" {
+  prefix: d-;
+  exclude: reset, rootcolor;
+  themes: light --default, dark;
+}
+
+/* A folha de estilo do site, intacta. */
+@import "./site.css";
+
+/* Componentes novos, escritos com os tokens da folha acima. */
+@import "./palette.css";

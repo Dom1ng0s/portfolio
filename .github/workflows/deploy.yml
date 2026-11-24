@@ -1,0 +1,61 @@
+name: Deploy no GitHub Pages
+
+# O site deixou de ser HTML commitado na raiz: agora o `next build` gera o
+# out/ e é esse diretório que vai para o Pages. Para isso funcionar, a fonte
+# do Pages precisa estar em "GitHub Actions" (Settings -> Pages -> Source),
+# em vez de "Deploy from a branch".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicação por vez; não cancela a que já está rodando, para não deixar
+# o site num estado intermediário.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # O CNAME vive em public/, então o export já o copia para out/.
+      # Sem ele o domínio próprio se desfaz na primeira publicação.
+      - name: Confere o CNAME no export
+        run: |
+          test -f out/CNAME || { echo "out/CNAME não existe: o domínio cairia"; exit 1; }
+          test -f out/404.html || { echo "out/404.html não existe"; exit 1; }
+          cat out/CNAME
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
