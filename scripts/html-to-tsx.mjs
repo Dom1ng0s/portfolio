@@ -23,8 +23,6 @@ const SLUGS = [
   "rastria",
   "sistema-gado",
   "gado-scraper",
-  "polymorph",
-  "gupy-orchestrator",
 ];
 
 /* og:image de cada estudo de caso, igual ao do HTML original.
@@ -35,10 +33,6 @@ const OG_IMAGE = {
   rastria: "/assets/img/rastria/landing.png",
   "sistema-gado": "/assets/img/sistema-gado/rebanho.png",
   "gado-scraper": "/assets/img/gado-scraper/workflow.png",
-  polymorph: "/assets/img/polymorph/arquitetura.png",
-  // Provisório, como no original: falta um print do relatório do WhatsApp
-  // com os dados borrados. Está anotado na AUDITORIA.md.
-  "gupy-orchestrator": "/assets/img/profile.jpg",
 };
 
 const VOID_TAGS = ["img", "br", "hr", "input", "source", "meta", "col"];
@@ -253,8 +247,7 @@ ${body
 }
 
 let count = 0;
-/* Um slug por vez: node scripts/html-to-tsx.mjs <ref> <slug>
-   Regerar o gupy-orchestrator a partir da main desfaz a reescrita de copy. */
+/* Um slug por vez: node scripts/html-to-tsx.mjs <ref> <slug> */
 const ONLY = process.argv[3];
 for (const slug of ONLY ? [ONLY] : SLUGS) {
   if (!OG_IMAGE[slug]) throw new Error(`${slug}: sem og:image definido`);

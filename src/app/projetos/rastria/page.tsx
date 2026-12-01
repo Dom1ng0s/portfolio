@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { CaseSummary } from "@/components/case-summary";
 import { PageMeta } from "@/components/page-meta";
 
 /* Gerado de projetos/rastria/index.html por scripts/html-to-tsx.mjs na
@@ -52,6 +53,7 @@ export default function Page() {
         <div><dt><span lang="pt">Itens essenciais WCAG</span><span lang="en">Essential WCAG items</span></dt><dd>15/15<small><span lang="pt">meta: 2.2 AA + eMAG 3.1</span><span lang="en">target: 2.2 AA + eMAG 3.1</span></small></dd></div>
       </dl>
     </div>
+      <div className="container"><CaseSummary contribution={{ pt: 'Django e React na equipe; auditoria de acessibilidade.', en: 'Django and React on the team; accessibility audit.' }} evidence={{ pt: '30 rotas auditadas e 109 testes automatizados.', en: '30 routes audited and 109 automated tests.' }} status={{ pt: 'MVP em desenvolvimento; versão de testes no ar.', en: 'MVP in development; test build live.' }} /></div>
       <div className="container case-layout">
         <div className="case-main">
           <section>
@@ -107,8 +109,8 @@ export default function Page() {
       <div className="container">
         <div>
           <p className="next-label"><span lang="pt">Próximo projeto</span><span lang="en">Next project</span></p>
-          <h2><Link href="/projetos/polymorph/">PolyMorph →</Link></h2>
-          <p><span lang="pt">Programa que reescreve meu currículo para cada vaga, sem inventar nada.</span><span lang="en">A program that rewrites my résumé for each job posting, without making anything up.</span></p>
+          <h2><Link href="/projetos/radar-de-vagas/">Radar de Vagas →</Link></h2>
+          <p><span lang="pt">Cinco agentes que varrem ATSs e editais, descartam por critério escrito e só avisam quando há ação pendente.</span><span lang="en">Five agents that sweep ATSs and public calls, rule postings out by written criteria, and speak up only when something needs doing.</span></p>
           <p className="minor-links"><Link href="/#projetos"><span lang="pt">Ver todos os projetos</span><span lang="en">See all projects</span></Link></p>
         </div>
         <div>

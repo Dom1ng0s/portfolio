@@ -99,18 +99,16 @@ export default function Home() {
               <h3>RastrIA</h3>
               <p>
                 <span lang="pt">
-                  Plataforma institucional de acompanhamento de saúde e
-                  desempenho físico. Desenvolvida em equipe para o Edital
-                  Centelha, com foco na unificação de prontuários da Polícia
-                  Militar de Alagoas. Trabalho no backend em Django e no
-                  frontend em React.
+                  Prontuários e indicadores físicos da PMAL estavam separados.
+                  No RastrIA, trabalho no Django e no React para reuni-los numa
+                  plataforma institucional. O MVP está em desenvolvimento e
+                  uma versão de testes está no ar.
                 </span>
                 <span lang="en">
-                  Institutional platform for tracking health and physical
-                  performance. Built as a team for the Centelha program, focused
-                  on unifying the medical records of the Alagoas Military
-                  Police. I work on both the Django backend and the React
-                  frontend.
+                  PMAL health records and fitness indicators were scattered.
+                  On RastrIA, I work on Django and React to bring them into one
+                  institutional platform. The MVP is in development and a test
+                  build is live.
                 </span>
               </p>
               <ul className="tags" aria-label="Stack">
@@ -152,6 +150,7 @@ export default function Home() {
                 </svg>
                 <span>Rastria</span>
               </div>
+              <img className="featured-screen" src="/assets/img/rastria/landing-700.webp" alt="" width={700} height={397} loading="lazy" />
               <div className="big">Django + React</div>
               <p>
                 <span lang="pt">Edital Centelha · PMAL</span>
@@ -174,22 +173,22 @@ export default function Home() {
               />
               <div className="card-body">
                 <p className="kind">
-                  <span lang="pt">Individual · Usado na fazenda</span>
-                  <span lang="en">Solo · Used on the farm</span>
+                  <span lang="pt">Individual · Da fazenda da família</span>
+                  <span lang="en">Solo · From my family’s farm</span>
                 </p>
                 <h3>Sistema-Gado</h3>
                 <p>
                   <span lang="pt">
-                    Sistema de gestão para a fazenda da minha família. Mostra
-                    quanto cada animal engordou, quanto dinheiro entrou e saiu e
-                    quanto vale o rebanho hoje. Antes isso ficava espalhado em
-                    planilhas.
+                    Na fazenda da família, rebanho e caixa ficavam em planilhas
+                    separadas. Construí sozinho um sistema em Flask e PostgreSQL
+                    que calcula o ganho de peso e reúne as finanças. Foi usado
+                    na fazenda e hoje roda localmente.
                   </span>
                   <span lang="en">
-                    A management system for my family’s farm. It shows how much
-                    weight each animal gained, what money came in and out, and
-                    what the herd is worth today. All of it used to live in
-                    scattered spreadsheets.
+                    On my family’s farm, herd records and cash flow lived in
+                    separate spreadsheets. I built a Flask and PostgreSQL
+                    system that calculates weight gain and brings finances
+                    together. It was used on the farm and now runs locally.
                   </span>
                 </p>
                 <ul className="tags" aria-label="Stack">
@@ -235,15 +234,16 @@ export default function Home() {
                 <h3>Gado-Scraper</h3>
                 <p>
                   <span lang="pt">
-                    Todo dia, sem ninguém apertar nada, o programa busca o preço
-                    do boi em 33 regiões do país e arquiva o resultado. Roda
-                    sozinho há mais de seis meses e abastece o Sistema-Gado.
+                    Cotações de 33 praças precisavam chegar ao Sistema-Gado
+                    diariamente. Criei um pipeline em GitHub Actions que coleta
+                    os preços e guarda cada resultado em commits. Roda sozinho
+                    há mais de seis meses e abastece o sistema da fazenda.
                   </span>
                   <span lang="en">
-                    Every day, with nobody pressing anything, the program
-                    fetches cattle prices from 33 regions and files the result.
-                    It has run on its own for over six months and feeds
-                    Sistema-Gado.
+                    Prices from 33 markets needed to reach Sistema-Gado each
+                    day. I built a GitHub Actions pipeline that collects the
+                    prices and stores each result in commits. It has run on
+                    its own for over six months and feeds the farm system.
                   </span>
                 </p>
                 <ul className="tags" aria-label="Stack">
@@ -271,81 +271,96 @@ export default function Home() {
             </article>
 
             <article className="card">
+              <img
+                className="card-img"
+                src="/assets/img/vitrineic/catalogo.webp"
+                srcSet="/assets/img/vitrineic/catalogo-700.webp 700w, /assets/img/vitrineic/catalogo.webp 1400w"
+                sizes="(min-width: 1140px) 498px, (min-width: 720px) 46vw, calc(100vw - 32px)"
+                alt="Catálogo público de projetos do VitrineIC"
+                width={1400}
+                height={875}
+                loading="lazy"
+              />
               <div className="card-body">
                 <p className="kind">
-                  <span lang="pt">Individual · Ferramenta própria</span>
-                  <span lang="en">Solo · Personal tool</span>
+                  <span lang="pt">Em equipe · Instituto de Computação</span>
+                  <span lang="en">Team · Institute of Computing</span>
                 </p>
-                <h3>PolyMorph</h3>
+                <h3>VitrineIC</h3>
                 <p>
                   <span lang="pt">
-                    Programa que reescreve meu currículo para cada vaga usando
-                    IA, sem inventar nenhuma informação sobre mim. Fiz porque eu
-                    mesmo precisava, e uso nas minhas candidaturas.
+                    Projetos e estudantes do Instituto de Computação precisavam
+                    chegar a quem busca software. Conduzi a parte técnica e
+                    migrei o banco de JSON em texto para 39 tabelas em 3FN no
+                    PostgreSQL. O fluxo de curadoria já está implementado.
                   </span>
                   <span lang="en">
-                    A program that rewrites my résumé for each job posting using
-                    AI, without inventing anything about me. I built it because
-                    I needed it, and I use it in my own applications.
+                    Institute of Computing projects and students needed a way to
+                    reach people seeking software. I led the technical work and
+                    migrated the database from JSON in text to 39 tables in
+                    PostgreSQL 3NF. The curation flow is implemented.
                   </span>
                 </p>
                 <ul className="tags" aria-label="Stack">
-                  <li>Python</li>
-                  <li>Gemini API</li>
-                  <li>Playwright</li>
+                  <li>React</li>
+                  <li>TypeScript</li>
+                  <li>Fastify</li>
+                  <li>PostgreSQL</li>
+                  <li>Vitest</li>
                 </ul>
                 <div className="card-links">
-                  <Link href="/projetos/polymorph/">
+                  <Link href="/projetos/vitrineic/">
                     <span lang="pt">Estudo de caso</span>
                     <span lang="en">Case study</span>
-                    <span className="sr-only">: PolyMorph</span> →
+                    <span className="sr-only">: VitrineIC</span> →
                   </Link>
                   <a
-                    href="https://github.com/Dom1ng0s/polymorph"
+                    href="https://github.com/Dom1ng0s/VitrineIC"
                     rel="noopener"
                   >
                     <span lang="pt">Código</span>
                     <span lang="en">Code</span>
-                    <span className="sr-only">: PolyMorph</span>
+                    <span className="sr-only">: VitrineIC</span>
                   </a>
                 </div>
               </div>
             </article>
-
             <article className="card">
+              <div className="radar-visual" role="img" aria-label="Fontes de vagas passam pelo crivo compartilhado antes de chegar ao WhatsApp"><div className="sources"><span>Gupy</span><span>Inhire</span><span>Sólides</span><span>Greenhouse</span><span>Lever</span><span>Workable</span><span>UFAL · FAPEAL</span></div><div className="flow"><span>Fontes</span><b>→</b><span>Crivo</span><b>→</b><span>WhatsApp</span></div><div className="result">37 oportunidades entregues · 0 candidaturas registradas em 16/11/2026</div></div>
               <div className="card-body">
                 <p className="kind">
-                  <span lang="pt">Individual · Rodando toda semana</span>
-                  <span lang="en">Solo · Runs weekly</span>
+                  <span lang="pt">Individual · Cinco agentes, rodando toda semana</span>
+                  <span lang="en">Solo · Five agents, running every week</span>
                 </p>
-                <h3>Gupy Orchestrator</h3>
+                <h3>Radar de Vagas</h3>
                 <p>
                   <span lang="pt">
-                    Automação que varre as vagas da Gupy toda semana, filtra por
-                    modalidade e localização e cruza cada descrição com o PDF do
-                    meu currículo. Me manda no WhatsApp só o que é novo, com um
-                    parágrafo sobre o quanto eu encaixo e um aviso quando o
-                    requisito é excludente.
+                    Cinco agentes varrem sites de vagas e editais para que eu não
+                    perca prazos de estágio. Escrevi um crivo compartilhado que
+                    descarta requisitos incompatíveis e só envia ações ao
+                    WhatsApp. As primeiras 37 oportunidades expuseram o novo
+                    gargalo: nenhuma candidatura registrada.
                   </span>
                   <span lang="en">
-                    An automation that sweeps Gupy’s job listings every week,
-                    filters by work model and location, and reads each
-                    description against the PDF of my résumé. It sends me only
-                    the new ones over WhatsApp, with a paragraph on how well I
-                    fit and a flag when a requirement rules me out.
+                    Five agents scan job sites and public calls so I do not miss
+                    internship deadlines. I wrote shared screening rules that
+                    reject incompatible requirements and send actionable items
+                    to WhatsApp. The first 37 opportunities exposed a new
+                    bottleneck: no applications recorded.
                   </span>
                 </p>
                 <ul className="tags" aria-label="Stack">
+                  <li>Python</li>
                   <li>OpenBot</li>
                   <li>MCP</li>
-                  <li>Python</li>
-                  <li>WhatsApp API</li>
+                  <li>JSON Schema</li>
+                  <li>WhatsApp</li>
                 </ul>
                 <div className="card-links">
-                  <Link href="/projetos/gupy-orchestrator/">
+                  <Link href="/projetos/radar-de-vagas/">
                     <span lang="pt">Estudo de caso</span>
                     <span lang="en">Case study</span>
-                    <span className="sr-only">: Gupy Orchestrator</span> →
+                    <span className="sr-only">: Radar de Vagas</span> →
                   </Link>
                 </div>
               </div>
@@ -382,7 +397,7 @@ export default function Home() {
               Uso a computação para resolver problemas que encontro por perto: a
               gestão da fazenda da família, a adaptação de um currículo para
               cada vaga, a busca por estágio. Estou no 4º período de Ciência da
-              Computação na UFAL, com formatura prevista para 2029. Em 2026
+              Computação na UFAL, com formatura prevista para o segundo semestre de 2028. Em 2026
               trabalhei no Laboratório TOCA (Tecnologias em Computação
               Acessível), no Loodus, um app que ensina Libras a crianças surdas
               e ouvintes por meio de jogos, onde desenvolvi minigames em Unity e
@@ -394,7 +409,7 @@ export default function Home() {
               I use computing to solve problems close to me: managing my
               family’s farm, tailoring a résumé to each job, looking for an
               internship. I’m in the 4th semester of Computer Science at UFAL,
-              graduating in 2029. In 2026 I worked at the TOCA Lab (Accessible
+              graduating in the second half of 2028. In 2026 I worked at the TOCA Lab (Accessible
               Computing Technologies) on Loodus, a game-based app that teaches
               Brazilian Sign Language to deaf and hearing children, where I
               built minigames in Unity and C#. Since September I’ve been at
@@ -482,10 +497,10 @@ export default function Home() {
                       </h4>
                       <p>
                         <span lang="pt">
-                          4º período, com formatura prevista para 2029.
+                          4º período, com formatura prevista para o segundo semestre de 2028.
                         </span>
                         <span lang="en">
-                          4th semester, graduating in 2029.
+                          4th semester, graduating in the second half of 2028.
                         </span>
                       </p>
                     </div>

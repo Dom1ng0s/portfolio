@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { CaseSummary } from "@/components/case-summary";
 import { PageMeta } from "@/components/page-meta";
 
 /* Gerado de projetos/gado-scraper/index.html por scripts/html-to-tsx.mjs na
@@ -52,6 +53,7 @@ export default function Page() {
         <div><dt><span lang="pt">Custo de infra</span><span lang="en">Infra cost</span></dt><dd>R$ 0<small><span lang="pt">GitHub Actions + Git</span><span lang="en">GitHub Actions + Git</span></small></dd></div>
       </dl>
     </div>
+      <div className="container"><CaseSummary contribution={{ pt: 'Pipeline individual de coleta e histórico de cotações.', en: 'Solo pipeline for collecting and versioning prices.' }} evidence={{ pt: 'Execuções no GitHub Actions e histórico em commits.', en: 'GitHub Actions runs and a commit-backed history.' }} status={{ pt: 'Coleta diária; validação de valores ainda é próxima etapa.', en: 'Daily collection; value validation is a next step.' }} /></div>
       <div className="container case-layout">
         <div className="case-main">
           <section>
@@ -105,8 +107,8 @@ export default function Page() {
       <div className="container">
         <div>
           <p className="next-label"><span lang="pt">Próximo projeto</span><span lang="en">Next project</span></p>
-          <h2><Link href="/projetos/rastria/">RastrIA →</Link></h2>
-          <p><span lang="pt">Plataforma de prontuários em Django e React, feita em equipe.</span><span lang="en">A medical-record platform in Django and React, built as a team.</span></p>
+          <h2><Link href="/projetos/vitrineic/">VitrineIC →</Link></h2>
+          <p><span lang="pt">Plataforma do Instituto de Computação que liga projetos e estudantes a quem precisa de trabalho feito.</span><span lang="en">The Institute of Computing’s platform connecting projects and students to the people who need work done.</span></p>
           <p className="minor-links"><Link href="/#projetos"><span lang="pt">Ver todos os projetos</span><span lang="en">See all projects</span></Link></p>
         </div>
         <div>

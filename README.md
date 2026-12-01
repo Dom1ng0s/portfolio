@@ -12,8 +12,8 @@ Site pessoal de Fullstack Developer, com estudos de caso dos meus projetos. Em p
 | `/projetos/rastria/` | RastrIA: saúde e desempenho físico para instituições (Django + React, em desenvolvimento) |
 | `/projetos/sistema-gado/` | Sistema-Gado: gestão de rebanho e fluxo de caixa (Flask + PostgreSQL) |
 | `/projetos/gado-scraper/` | Gado-Scraper: coleta diária de cotações via GitHub Actions |
-| `/projetos/polymorph/` | PolyMorph: CLI que adapta currículos com o Gemini |
-| `/projetos/gupy-orchestrator/` | Gupy Orchestrator: varredura semanal de vagas com aviso no WhatsApp |
+| `/projetos/vitrineic/` | VitrineIC: plataforma que liga projetos e estudantes do IC a quem precisa de software (React + Fastify + PostgreSQL) |
+| `/projetos/radar-de-vagas/` | Radar de Vagas: cinco agentes que varrem ATSs e editais e entregam no WhatsApp |
 | `/404.html` | Página de erro, servida pelo GitHub Pages em qualquer endereço inexistente |
 | `/ui/` | Página de trabalho: as bibliotecas de interface instaladas, cada uma com um componente rodando. Fora do menu e com `noindex` |
 
@@ -119,3 +119,13 @@ Contra a `main` de antes da migração, seis das sete páginas batem caractere a
 ## Contato
 
 [LinkedIn](https://www.linkedin.com/in/davidomingosdeoliveira/) · [GitHub](https://github.com/Dom1ng0s) · odomingosdavi@gmail.com
+
+## Medição do portfólio
+
+O beacon do Cloudflare Web Analytics no layout mede visitas, páginas e desempenho. Ele não aceita eventos personalizados; por isso os cliques não aparecem nesse painel. O componente `OutcomeTracking` já envia eventos para `zaraz.track` quando o Cloudflare Zaraz estiver habilitado no domínio. Sem Zaraz, ele não faz requisições e os links funcionam normalmente.
+
+Eventos preparados: `portfolio_resume_click`, `portfolio_email_click`, `portfolio_linkedin_click`, `portfolio_case_open`, `portfolio_code_click` e `portfolio_demo_click`. Cada evento leva apenas o caminho da página e o caminho de destino; não envia endereço de e-mail, nome ou conteúdo da página. Para ativar, configure o Zaraz no Cloudflare para receber esses seis nomes de evento. O serviço precisa estar ativo no domínio publicado; localhost não produz uma linha de base confiável.
+
+Após ativar, acompanhe por semana: visitas à home, aberturas de estudos de caso, cliques em currículo e contato, e cliques em código/demo. A medida principal é `(cliques em currículo + LinkedIn + e-mail) / visitas à home`, contada como interação, não como candidatura. Compare pelo menos duas semanas antes de mudar a ordem ou o texto dos projetos. Web Analytics continua sendo a fonte das visitas e dos Core Web Vitals.
+
+**Pendência de conteúdo:** a formatura confirmada para 2028.2 já aparece no portfólio. O crivo operacional em `openbot-agents/01-carreira-estagio` foi corrigido e sincronizado aos agentes em 26/11/2026. Vagas descartadas antes dessa correção por data de formatura ainda precisam ser reavaliadas.

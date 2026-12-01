@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { CaseSummary } from "@/components/case-summary";
 import { PageMeta } from "@/components/page-meta";
 
 /* Gerado de projetos/sistema-gado/index.html por scripts/html-to-tsx.mjs na
@@ -52,6 +53,7 @@ export default function Page() {
         <div><dt><span lang="pt">Valor do rebanho ativo</span><span lang="en">Active herd value</span></dt><dd>R$ 433 mil<small><span lang="pt">calculado pelas cotações do dia</span><span lang="en">from the day’s market prices</span></small></dd></div>
       </dl>
     </div>
+      <div className="container"><CaseSummary contribution={{ pt: 'Projeto individual para a fazenda da família.', en: 'Solo project for my family’s farm.' }} evidence={{ pt: 'Views SQL e telas do rebanho; números da base demo.', en: 'SQL views and herd screens; figures from demo data.' }} status={{ pt: 'Rodou na fazenda; hoje funciona localmente.', en: 'Used on the farm; now runs locally.' }} /></div>
       <div className="container case-layout">
         <div className="case-main">
           <section>

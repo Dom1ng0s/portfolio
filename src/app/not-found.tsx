@@ -50,10 +50,10 @@ export default function NotFound() {
           </div>
           <div className="minor-links">
             <Link href="/projetos/rastria/">RastrIA</Link>
+            <Link href="/projetos/vitrineic/">VitrineIC</Link>
             <Link href="/projetos/sistema-gado/">Sistema-Gado</Link>
             <Link href="/projetos/gado-scraper/">Gado-Scraper</Link>
-            <Link href="/projetos/polymorph/">PolyMorph</Link>
-            <Link href="/projetos/gupy-orchestrator/">Gupy Orchestrator</Link>
+            <Link href="/projetos/radar-de-vagas/">Radar de Vagas</Link>
           </div>
         </div>
       </section>

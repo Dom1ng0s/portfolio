@@ -153,7 +153,7 @@ export default function UiPage() {
             className="flex-1"
             label="Relatório semanal"
             value="1×"
-            hint="Gupy Orchestrator"
+            hint="VitrineIC"
           />
         </div>
       </Block>

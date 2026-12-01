@@ -25,8 +25,6 @@ const PAGES = [
     "rastria",
     "sistema-gado",
     "gado-scraper",
-    "polymorph",
-    "gupy-orchestrator",
   ].map((s) => [`projetos/${s}/index.html`, `out/projetos/${s}/index.html`]),
 ];
 
