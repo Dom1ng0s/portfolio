@@ -315,11 +315,27 @@ body:has(.tr) {
 .tr-stretch .tr-kicker {
   color: var(--tr-tint);
 }
-.tr-stretch-text {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
+.tr-stretch-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.tr-stretch-list li + li {
+  border-top: 0.5px solid var(--tr-sep);
+}
+.tr-stretch-list li:last-child {
+  padding-bottom: 0;
+}
+.tr-stretch-time {
+  flex: none;
+  color: var(--tr-label-2);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 /* Lista agrupada (Regras) */

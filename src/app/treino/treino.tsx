@@ -8,7 +8,7 @@ import {
   type PanInfo,
 } from "motion/react";
 import { Footprints, StretchHorizontal, Timer, TriangleAlert } from "lucide-react";
-import { DAYS, KNEE_ALERTS, RULES, type Exercise } from "./data";
+import { DAYS, KNEE_ALERTS, RULES, type Cardio, type Exercise } from "./data";
 
 const TABS = [
   ...DAYS.map((d) => ({ id: d.id, top: d.day.slice(0, 3), label: d.group })),
@@ -39,6 +39,13 @@ export function Treino() {
     const start = TABS.some((t) => t.id === h) ? h : todayTab();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- data/hash só existem no cliente (export estático)
     setTab(start);
+    // Troca de #hash sem recarregar (link, botão voltar) também muda a aba.
+    const onHash = () => {
+      const id = window.location.hash.slice(1);
+      if (TABS.some((t) => t.id === id)) setTab(id);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
   const index = TABS.findIndex((t) => t.id === tab);
@@ -127,6 +134,7 @@ export function Treino() {
 }
 
 function DayView({ day }: { day: (typeof DAYS)[number] }) {
+  const before = day.cardio.when === "antes";
   return (
     <>
       <div className="tr-dayhead">
@@ -134,6 +142,14 @@ function DayView({ day }: { day: (typeof DAYS)[number] }) {
         <h2 className="tr-h2">{day.group}</h2>
         <p className="tr-note">{day.note}</p>
       </div>
+
+      {/* A ordem na tela é a ordem de execução, e vem do dado. */}
+      {before && (
+        <>
+          <h3 className="tr-section">Antes da musculação</h3>
+          <CardioCard cardio={day.cardio} />
+        </>
+      )}
 
       <h3 className="tr-section">
         Exercícios <span>{day.exercises.length}</span>
@@ -146,27 +162,39 @@ function DayView({ day }: { day: (typeof DAYS)[number] }) {
 
       <h3 className="tr-section">Depois da musculação</h3>
       <div className="tr-grid tr-grid-2">
-        <article className="tr-card tr-cardio">
-          <Frames img={day.cardio.img} alt="Esteira" />
-          <div className="tr-body">
-            <p className="tr-kicker">
-              <Footprints size={15} aria-hidden /> Cardio · {day.cardio.time}
-            </p>
-            <h4 className="tr-name">{day.cardio.title}</h4>
-            <p className="tr-tip">{day.cardio.detail}</p>
-          </div>
-        </article>
+        {!before && <CardioCard cardio={day.cardio} />}
         <article className="tr-card tr-stretch">
           <div className="tr-body">
             <p className="tr-kicker">
               <StretchHorizontal size={15} aria-hidden /> Alongamento · 5 min
             </p>
-            <p className="tr-stretch-text">{day.stretch}</p>
-            <p className="tr-tip">30 s cada lado.</p>
+            <ul className="tr-stretch-list">
+              {day.stretch.map((s) => (
+                <li key={s.name}>
+                  <span>{s.name}</span>
+                  <span className="tr-stretch-time">{s.time}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </article>
       </div>
     </>
+  );
+}
+
+function CardioCard({ cardio }: { cardio: Cardio }) {
+  return (
+    <article className="tr-card tr-cardio">
+      <Frames img={cardio.img} alt="Esteira" />
+      <div className="tr-body">
+        <p className="tr-kicker">
+          <Footprints size={15} aria-hidden /> Cardio · {cardio.time} · {cardio.distance}
+        </p>
+        <h4 className="tr-name">{cardio.title}</h4>
+        <p className="tr-tip">{cardio.detail}</p>
+      </div>
+    </article>
   );
 }
 
