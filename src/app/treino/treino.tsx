@@ -67,6 +67,14 @@ export function Treino() {
           </ol>
         </section>
 
+        {day.core && <section className="tr-section" aria-labelledby="tr-core">
+          <h3 id="tr-core">Abdômen <span>6–8 min</span></h3>
+          <p className="tr-core-intro">Estabilidade do tronco para o arranque e o chute. Descanso de 45 s entre as séries.</p>
+          <ol className="tr-exercises" key={`core-${day.id}`}>
+            {day.core.map((exercise, index) => <ExerciseRow key={`core-${day.id}-${index}`} exercise={exercise} index={index + 1} />)}
+          </ol>
+        </section>}
+
         <section className="tr-section" aria-labelledby="tr-cardio">
           <h3 id="tr-cardio">Cardio <span>{day.cardio.time}</span></h3>
           <p><strong>{day.cardio.title}</strong>{day.cardio.when === "antes" ? " · antes da musculação" : " · depois da musculação"}</p>
@@ -95,24 +103,25 @@ function ExerciseRow({ exercise, index }: { exercise: Exercise; index: number })
           <span className="tr-index">{String(index).padStart(2, "0")}</span>
           <span className="tr-summary-main">
             <strong>{exercise.name}</strong>
-            <span>{exercise.sets} <span aria-hidden="true">·</span> descanso {exercise.rest}</span>
+            <span className="tr-dose"><span>{exercise.sets}</span><span>descanso {exercise.rest}</span></span>
           </span>
           <span className="tr-chevron" aria-hidden="true" />
         </summary>
         {open && <div className="tr-detail">
           {exercise.video
             ? <Video src={exercise.video} poster={exercise.img} name={exercise.name} />
-            : <><Demo name={exercise.name} img={exercise.img} /><VideoSearch name={exercise.name} label="Buscar vídeo da execução" /></>}
+            : <>{exercise.img && <Demo name={exercise.name} img={exercise.img} />}<VideoSearch name={exercise.name} label="Buscar vídeo da execução" /></>}
           <p className="tr-detail-label">Execução</p>
           <p>{exercise.tip}</p>
           <p className="tr-detail-label">Substituto</p>
           <p><strong>{exercise.substitute}</strong></p>
+          {exercise.substituteSets && <p>Séries do substituto: {exercise.substituteSets}</p>}
           {exercise.substituteVideo
             ? <Video src={exercise.substituteVideo} name={exercise.substitute ?? "Substituto"} />
             : exercise.substituteImg
               ? <><Demo name={exercise.substitute ?? "Substituto"} img={exercise.substituteImg} /><VideoSearch name={exercise.substitute ?? ""} label="Buscar vídeo do substituto" /></>
               : <VideoSearch name={exercise.substitute ?? ""} label="Buscar vídeo do substituto" />}
-          <p className="tr-media-note">Mesmo número de séries, repetições e descanso. Recalibre a carga.</p>
+          <p className="tr-media-note">{exercise.substituteSets ? "Mantenha o descanso de 45 s." : "Mesmo número de séries, repetições e descanso. Recalibre a carga."}</p>
         </div>}
       </details>
     </li>

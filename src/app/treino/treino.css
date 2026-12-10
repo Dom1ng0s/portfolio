@@ -38,6 +38,7 @@ body:has(.tr) { background: var(--bg); }
 .tr-section h3 span { color: var(--muted); font-size: 14px; white-space: nowrap; font-weight: 400; }
 .tr-section > p { margin-top: 7px; }
 .tr-section > p + p { color: var(--muted); }
+.tr-core-intro { color: var(--muted); margin-bottom: 12px !important; }
 .tr-exercises { border-top: 1px solid var(--line); }
 .tr-exercise { border-bottom: 1px solid var(--line); }
 .tr-exercise summary { display: grid; grid-template-columns: 24px minmax(0,1fr) 16px; gap: 11px; align-items: center; min-height: 75px; padding: 12px 1px; cursor: pointer; list-style: none; }
@@ -46,6 +47,8 @@ body:has(.tr) { background: var(--bg); }
 .tr-summary-main { min-width: 0; display: grid; gap: 4px; }
 .tr-summary-main strong { line-height: 1.25; }
 .tr-summary-main > span { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.tr-dose { display: flex; flex-wrap: wrap; column-gap: 10px; }
+.tr-dose > span { white-space: nowrap; }
 .tr-chevron { display: block; width: 9px; height: 9px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-right: 4px; color: var(--muted); }
 .tr-exercise[open] .tr-chevron, .tr-guide[open] .tr-chevron { transform: rotate(225deg); }
 .tr-detail { padding: 0 0 22px 35px; }

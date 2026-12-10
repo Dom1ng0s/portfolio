@@ -8,10 +8,11 @@ export type Exercise = {
   substituteImg?: string;
   video?: string;
   substituteVideo?: string;
+  substituteSets?: string;
   sets: string;
   rest: string;
   tip: string;
-  img: string;
+  img?: string;
 };
 
 export type Cardio = {
@@ -31,6 +32,7 @@ export type Day = {
   note: string;
   warmup?: string;
   exercises: Exercise[];
+  core?: Exercise[];
   cardio: Cardio;
   /* Cada alongamento leva a própria duração: nem todos são "por lado". */
   stretch: { name: string; time: string }[];
@@ -245,8 +247,27 @@ const SUBSTITUTE_VIDEOS: Record<string, string> = {
   "Abdução na polia com caneleira": "cable-hip-abduction",
 };
 
+const CORE_EXERCISES: Exercise[] = [
+  {
+    name: "Pallof press na polia", substitute: "Mesmo movimento com elástico",
+    sets: "3 × 10 cada lado", rest: "45 s",
+    tip: "Anti-rotação, com transferência para o corte. Não deixe o tronco girar; se estiver empurrando com o braço, a carga está alta demais.",
+  },
+  {
+    name: "Rollout na roda abdominal", substitute: "Prancha com anilha nas costas",
+    sets: "3 × 8", substituteSets: "3 × 30 s", rest: "45 s",
+    tip: "Anti-extensão.",
+  },
+  {
+    name: "Elevação de pernas na paralela", substitute: "Elevação de pernas deitado no banco",
+    sets: "3 × 12", rest: "45 s",
+    tip: "Flexor de quadril; puxa a perna no sprint.",
+  },
+];
+
 export const DAYS: Day[] = BASE_DAYS.map((day, dayIndex) => ({
   ...day,
+  core: dayIndex === 0 || dayIndex === 2 ? CORE_EXERCISES : undefined,
   warmup: dayIndex === 2
     ? `8 min de bike leve e mobilidade de tornozelo e quadril. ${WARMUP}`
     : WARMUP,
@@ -263,7 +284,7 @@ export const DAYS: Day[] = BASE_DAYS.map((day, dayIndex) => ({
     const [name, substitute, tip, substituteImg] = PRESCRIPTION[dayIndex][index];
     return {
       ...exercise, name, substitute, tip, substituteImg,
-      video: VIDEOS[exercise.img] ? `${VIDEO_BASE}${VIDEOS[exercise.img]}.mp4` : undefined,
+      video: exercise.img && VIDEOS[exercise.img] ? `${VIDEO_BASE}${VIDEOS[exercise.img]}.mp4` : undefined,
       substituteVideo: SUBSTITUTE_VIDEOS[substitute] ? `${VIDEO_BASE}${SUBSTITUTE_VIDEOS[substitute]}.mp4` : undefined,
     };
   }),
@@ -278,7 +299,7 @@ export const RULES: { title: string; text: string }[] = [
   { title: "Progressão", text: "Fechou o topo da faixa em todas as séries? +2,5 kg nos compostos, +1-2 kg nos isolados, e volte ao fundo da faixa." },
   { title: "Progressão do cardio", text: "Quando os 5 blocos de corrida ficarem confortáveis (FC voltando abaixo de 130 na caminhada), aumente o bloco de corrida para 3 min antes de mexer na velocidade." },
   { title: "Sem tempo", text: "Corte o último isolado. Nunca o primeiro exercício." },
-  { title: "Substitutos", text: "Use as mesmas séries, repetições e descanso. Recalibre a carga; escolha um movimento e progrida nele, sem alternar a cada sessão." },
+  { title: "Substitutos", text: "Use as mesmas séries, repetições e descanso, exceto a prancha no lugar do rollout (3 × 30 s). Recalibre a carga; escolha um movimento e progrida nele, sem alternar a cada sessão." },
   { title: "Anotações", text: "Anote carga e repetições de cada série para acompanhar a progressão fora desta ficha." },
   { title: "Cardio", text: "Corrida só na segunda e na sexta. Musculação antes do cardio, exceto na quarta, em que a caminhada vem antes para aquecer o joelho." },
 ];
