@@ -1,10 +1,13 @@
-/* Plano de treino resumido (versão de 08/12/2026).
-   Fotos: free-exercise-db (github.com/yuhonas/free-exercise-db), domínio
-   público (Unlicense). Cada exercício tem dois quadros, início e fim do
-   movimento, em public/treino/<img>-0.webp e -1.webp. */
+/* A ficha preserva os conjuntos de imagens existentes e aplica abaixo a
+   prescrição integral fornecida em 10/12/2026. Os dois quadros locais por
+   movimento são da free-exercise-db (Unlicense); não são vídeos. */
 
 export type Exercise = {
   name: string;
+  substitute?: string;
+  substituteImg?: string;
+  video?: string;
+  substituteVideo?: string;
   sets: string;
   rest: string;
   tip: string;
@@ -26,6 +29,7 @@ export type Day = {
   day: string;
   group: string;
   note: string;
+  warmup?: string;
   exercises: Exercise[];
   cardio: Cardio;
   /* Cada alongamento leva a própria duração: nem todos são "por lado". */
@@ -38,7 +42,7 @@ const BLOCOS: Cardio = {
   title: "Corrida em blocos",
   time: "30 min",
   detail:
-    "5 min caminhando · 5× (2 min a 8 km/h + 2 min a 5,5 km/h) · 5 min de volta à calma. Inclinação 0-1%.",
+    "5 min caminhando a 5-6 km/h · 5× (2 min correndo a 8 km/h + 2 min caminhando a 5,5 km/h) · 5 min caminhando a 4,5-5 km/h. Corrida na inclinação 0-1%.",
   img: "Running_Treadmill",
 };
 
@@ -48,11 +52,11 @@ const INCLINADA: Cardio = {
   title: "Caminhada inclinada",
   time: "25-30 min",
   detail:
-    "3 min a 5 km/h · 20-22 min a 5,5-6 km/h com 4-6% · 3-5 min a 4,5 km/h. FC passou de 140? Baixe a inclinação.",
+    "Caminhada a 5-6 km/h com 4-6% de inclinação. Sem corrida.",
   img: "Walking_Treadmill",
 };
 
-export const DAYS: Day[] = [
+const BASE_DAYS: Day[] = [
   {
     id: "seg",
     day: "Segunda",
@@ -69,8 +73,8 @@ export const DAYS: Day[] = [
     ],
     cardio: BLOCOS,
     stretch: [
-      { name: "Peitoral na parede", time: "30 s cada lado" },
-      { name: "Extensão torácica", time: "1 min" },
+      { name: "Peitoral na quina da parede", time: "30 s cada lado" },
+      { name: "Extensão torácica no rolo ou no banco", time: "1 min" },
       { name: "Tríceps acima da cabeça", time: "30 s cada braço" },
       { name: "Trapézio, inclinando a cabeça", time: "30 s cada lado" },
     ],
@@ -141,7 +145,7 @@ export const DAYS: Day[] = [
     cardio: INCLINADA,
     stretch: [
       { name: "Peitoral na parede", time: "30 s cada lado" },
-      { name: "Dorsal pendurado na barra", time: "30 s" },
+      { name: "Dorsal pendurado na barra ou puxando a máquina", time: "30 s" },
       { name: "Extensão torácica", time: "1 min" },
       { name: "Gato-camelo", time: "10 reps lentas" },
     ],
@@ -149,7 +153,7 @@ export const DAYS: Day[] = [
   {
     id: "sex",
     day: "Sexta",
-    group: "Ombro · Braços",
+    group: "Ombro · Braços · Antebraço",
     note: "Quase tudo isolado: carga menor, descanso curto.",
     exercises: [
       { name: "Desenvolvimento com halteres", sets: "4 × 8-10", rest: "90 s", tip: "Único composto do dia", img: "Dumbbell_Shoulder_Press" },
@@ -162,7 +166,7 @@ export const DAYS: Day[] = [
     ],
     cardio: BLOCOS,
     stretch: [
-      { name: "Bíceps na parede", time: "30 s cada braço" },
+      { name: "Bíceps na parede com braço estendido", time: "30 s cada braço" },
       { name: "Tríceps acima da cabeça", time: "30 s cada braço" },
       { name: "Punho em flexão e extensão", time: "30 s cada" },
       { name: "Extensão torácica", time: "1 min" },
@@ -170,15 +174,112 @@ export const DAYS: Day[] = [
   },
 ];
 
+// A ordem, os substitutos e as observações seguem a ficha fornecida pelo usuário.
+// As imagens locais são quadros ilustrativos do movimento, não vídeos.
+const PRESCRIPTION: [string, string, string, string?][][] = [
+  [
+    ["Supino reto com barra", "Supino reto com halteres", "Escápulas presas, barra na linha do mamilo"],
+    ["Supino inclinado com halteres", "Supino inclinado na máquina", "Banco a 30-40°, não mais que isso"],
+    ["Voador (crucifixo máquina)", "Crossover na polia média", "Segure 1 s na junção das mãos", "Cable_Crossover"],
+    ["Desenvolvimento com halteres", "Desenvolvimento na máquina", "Sentado com apoio, sem arquear a lombar"],
+    ["Elevação lateral", "Elevação lateral na polia unilateral", "Até a linha do ombro, nem um dedo acima"],
+    ["Tríceps testa com barra W", "Tríceps francês com halter", "Cotovelos fixos, só o antebraço se move"],
+    ["Tríceps na polia com corda", "Tríceps barra reta na polia", "Abra a corda no fim, última série até a falha"],
+  ],
+  [
+    ["Puxada frontal aberta", "Barra fixa no graviton (com auxílio)", "Peito pra frente, puxe com os cotovelos"],
+    ["Remada curvada com barra", "Remada na máquina, pegada neutra", "Coluna neutra. Se a lombar cansar, troque pela máquina"],
+    ["Remada unilateral com halter", "Remada na polia baixa unilateral", "Apoio no banco, sem torcer o tronco"],
+    ["Pulldown com braço reto", "Pullover na polia alta", "Isola o dorsal sem envolver o bíceps"],
+    ["Face pull na polia", "Crucifixo inverso na máquina", "Postural. Puxe até a altura dos olhos"],
+    ["Rosca direta com barra", "Rosca direta na polia baixa", "Cotovelo colado no tronco"],
+    ["Rosca martelo", "Rosca inclinada com halteres", "Pega neutra, pega o braquial"],
+  ],
+  [
+    ["Leg press 45°", "Agachamento no Smith, pés à frente", "Desça até onde não incomoda, geralmente 90°. Não estenda travando o joelho"],
+    ["Stiff com halteres", "Hiperextensão no banco 45°", "Joelho quase reto, movimento vem do quadril"],
+    ["Mesa flexora", "Cadeira flexora sentada", "Posterior forte protege o joelho"],
+    ["Cadeira extensora", "Leg press unilateral leve, amplitude parcial", "Carga leve, só do meio do curso ao topo. Doeu? Pula"],
+    ["Elevação pélvica", "Máquina de glúteo (extensão de quadril)", "Glúteo sem exigir nada do joelho"],
+    ["Abdução na máquina", "Abdução na polia com caneleira", "Glúteo médio, estabiliza o joelho a médio prazo"],
+    ["Panturrilha em pé", "Panturrilha no leg press", "Pausa 1 s no topo e 1 s embaixo"],
+  ],
+  [
+    ["Supino inclinado com halteres", "Supino inclinado na máquina", "Principal do dia. Carga moderada, não repita o pesado de segunda"],
+    ["Puxada frontal aberta", "Puxada com pegada neutra (triângulo)", "Peito pra frente, puxe com os cotovelos"],
+    ["Supino reto na máquina", "Supino reto no Smith", "Máquina alivia o ombro na segunda sessão da semana"],
+    ["Remada sentada na máquina", "Remada na polia baixa com triângulo", "Escápulas pra trás, sem balançar o tronco"],
+    ["Crossover na polia", "Voador (crucifixo máquina)", "Foco em sentir o peitoral, carga leve", "Butterfly"],
+    ["Remada unilateral com halter", "Remada na polia baixa unilateral", "Apoio no banco, sem torcer o tronco"],
+    ["Face pull", "Crucifixo inverso na máquina", "Postural. Puxe até a altura dos olhos"],
+  ],
+  [
+    ["Desenvolvimento com halteres", "Desenvolvimento na máquina", "Único composto do dia, vem primeiro"],
+    ["Elevação lateral", "Elevação lateral na máquina", "Pode ser na polia unilateral pra variar de segunda"],
+    ["Rosca direta com barra W", "Rosca Scott na máquina", "Cotovelo colado no tronco"],
+    ["Tríceps na polia com corda", "Mergulho na máquina", "Abra a corda embaixo"],
+    ["Rosca martelo", "Rosca martelo na polia com corda", "Pega neutra, pega o braquial"],
+    ["Tríceps francês unilateral", "Tríceps testa com halteres", "Até a falha técnica"],
+    ["Rosca de punho (flexão e invertida)", "Rosca de punho na polia baixa", "Antebraço apoiado no banco, carga bem leve na invertida"],
+  ],
+];
+
+const WARMUP = "2 séries leves do primeiro exercício (cerca de 50% e 70% da carga de trabalho), 8 a 10 repetições. Não contam como séries válidas.";
+
+// Clipes CC0 da coleção versionada. Só movimentos com correspondência de nome e equipamento.
+const VIDEO_BASE = "/treino/video/";
+const VIDEOS: Record<string, string> = {
+  "Side_Lateral_Raise": "dumbbell-lateral-raise",
+  "EZ-Bar_Skullcrusher": "ez-bar-skullcrusher",
+  "Bent_Over_Barbell_Row": "bent-over-row",
+  "Barbell_Curl": "standing-barbell-curl",
+  "Straight-Arm_Pulldown": "straight-arm-lat-pull-down",
+  "Barbell_Hip_Thrust": "barbell-hip-thrust",
+  "Leg_Press": "leg-press",
+};
+const SUBSTITUTE_VIDEOS: Record<string, string> = {
+  "Supino reto com halteres": "dumbbell-bench-press",
+  "Rosca inclinada com halteres": "incline-dumbbell-curl",
+  "Cadeira flexora sentada": "seated-leg-curl",
+  "Panturrilha no leg press": "45-degree-leg-press-calf-raise",
+  "Abdução na polia com caneleira": "cable-hip-abduction",
+};
+
+export const DAYS: Day[] = BASE_DAYS.map((day, dayIndex) => ({
+  ...day,
+  warmup: dayIndex === 2
+    ? `8 min de bike leve e mobilidade de tornozelo e quadril. ${WARMUP}`
+    : WARMUP,
+  cardio: dayIndex === 2 ? {
+    when: "antes", title: "Caminhada leve", time: "10-15 min", distance: "5 km/h",
+    detail: "Esteira a 5 km/h, só como aquecimento antes da musculação.", img: "Walking_Treadmill",
+  } : day.cardio,
+  stretch: dayIndex === 1
+    ? [day.stretch[0], day.stretch[1], { name: "Flexor do quadril em meio ajoelhado, com colchonete sob o joelho dolorido", time: "30 s cada lado" }]
+    : dayIndex === 2
+      ? [day.stretch[0], { name: "Quadríceps em pé segurando o tornozelo, sem forçar o joelho", time: "30 s cada perna" }, day.stretch[2]]
+      : day.stretch,
+  exercises: day.exercises.map((exercise, index) => {
+    const [name, substitute, tip, substituteImg] = PRESCRIPTION[dayIndex][index];
+    return {
+      ...exercise, name, substitute, tip, substituteImg,
+      video: VIDEOS[exercise.img] ? `${VIDEO_BASE}${VIDEOS[exercise.img]}.mp4` : undefined,
+      substituteVideo: SUBSTITUTE_VIDEOS[substitute] ? `${VIDEO_BASE}${SUBSTITUTE_VIDEOS[substitute]}.mp4` : undefined,
+    };
+  }),
+}));
+
 export const RULES: { title: string; text: string }[] = [
-  { title: "1 hora", text: "5 min de aquecimento, 45 min de séries, 5 min de alongamento." },
+  { title: "1 hora de musculação", text: "Cerca de 5 min de aquecimento, 45 a 48 min de séries e 5 min de alongamento. O cardio é adicional." },
   { title: "Aquecimento", text: "2 séries leves do 1º exercício (50% e 70% da carga), 8-10 reps. Não contam." },
   { title: "Descanso", text: "2 min nos compostos, 60-90 s nos isolados. Cronometre." },
   { title: "Esforço", text: "Compostos: pare 1-2 reps antes da falha. Último isolado de cada grupo: até a falha técnica." },
   { title: "Cadência", text: "1-2 s subindo, 2-3 s descendo." },
   { title: "Progressão", text: "Fechou o topo da faixa em todas as séries? +2,5 kg nos compostos, +1-2 kg nos isolados, e volte ao fundo da faixa." },
-  { title: "Progressão do cardio", text: "Corrida: quando os 5 blocos ficarem fáceis (FC voltando abaixo de 130 na caminhada), aumente o bloco de corrida para 3 min antes de mexer na velocidade. Caminhada inclinada: suba 1% de inclinação antes de subir a velocidade." },
+  { title: "Progressão do cardio", text: "Quando os 5 blocos de corrida ficarem confortáveis (FC voltando abaixo de 130 na caminhada), aumente o bloco de corrida para 3 min antes de mexer na velocidade." },
   { title: "Sem tempo", text: "Corte o último isolado. Nunca o primeiro exercício." },
+  { title: "Substitutos", text: "Use as mesmas séries, repetições e descanso. Recalibre a carga; escolha um movimento e progrida nele, sem alternar a cada sessão." },
+  { title: "Anotações", text: "Anote carga e repetições de cada série para acompanhar a progressão fora desta ficha." },
   { title: "Cardio", text: "Corrida só na segunda e na sexta. Musculação antes do cardio, exceto na quarta, em que a caminhada vem antes para aquecer o joelho." },
 ];
 
