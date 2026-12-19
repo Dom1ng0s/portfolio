@@ -15,6 +15,20 @@
   --ice-100: #e9eff0;
   --ice-300: #a9b9bd;
   --grey-200: #d9dfdf;
+
+  /* Primitivos das cenas 3D. Dois jogos: o claro e escuro o bastante para
+     aparecer no papel, o escuro e claro o bastante para aparecer no navy. */
+  --scene-navy: #24364c;
+  --scene-sage: #70918d;
+  --scene-mist: #c4ded7;
+  --scene-teal: #456b71;
+  --scene-steel: #617e80;
+  --scene-amber: #f0c27b;
+  --scene-navy-up: #52748c;
+  --scene-sage-up: #8fb3ae;
+  --scene-mist-up: #dcebe6;
+  --scene-teal-up: #74a0a3;
+  --scene-steel-up: #94b2b4;
 }
 
 /* Semânticos: nomeados pelo papel. É a única camada que os componentes usam.
@@ -55,6 +69,24 @@
   --panel-ink:   var(--ice-100);
   --panel-muted: var(--sage-300);
 
+  /* Papeis das cenas 3D: lidos pelo portfolio-three.js com getComputedStyle,
+     entao trocar de tema repinta os materiais sem recriar a cena. */
+  --scene-deep:       var(--scene-navy);
+  --scene-mid:        var(--scene-sage);
+  --scene-shallow:    var(--scene-mist);
+  --scene-node:       var(--scene-teal);
+  --scene-rail:       var(--scene-steel);
+  --scene-packet:     var(--scene-mist);
+  --scene-packet-alt: var(--scene-amber);
+
+  --d-scene-deep:       var(--scene-navy-up);
+  --d-scene-mid:        var(--scene-sage-up);
+  --d-scene-shallow:    var(--scene-mist-up);
+  --d-scene-node:       var(--scene-teal-up);
+  --d-scene-rail:       var(--scene-steel-up);
+  --d-scene-packet:     var(--scene-mist-up);
+  --d-scene-packet-alt: var(--scene-amber);
+
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --maxw: 1080px;
@@ -67,6 +99,10 @@
     --bg: var(--d-bg); --surface: var(--d-surface); --text: var(--d-text);
     --muted: var(--d-muted); --line: var(--d-line); --accent: var(--d-accent);
     --accent-soft: var(--d-accent-soft); --image-outline: var(--d-image-outline);
+    --scene-deep: var(--d-scene-deep); --scene-mid: var(--d-scene-mid);
+    --scene-shallow: var(--d-scene-shallow); --scene-node: var(--d-scene-node);
+    --scene-rail: var(--d-scene-rail); --scene-packet: var(--d-scene-packet);
+    --scene-packet-alt: var(--d-scene-packet-alt);
   }
 }
 :root[data-theme="dark"] {
@@ -74,6 +110,10 @@
   --bg: var(--d-bg); --surface: var(--d-surface); --text: var(--d-text);
   --muted: var(--d-muted); --line: var(--d-line); --accent: var(--d-accent);
   --accent-soft: var(--d-accent-soft); --image-outline: var(--d-image-outline);
+  --scene-deep: var(--d-scene-deep); --scene-mid: var(--d-scene-mid);
+  --scene-shallow: var(--d-scene-shallow); --scene-node: var(--d-scene-node);
+  --scene-rail: var(--d-scene-rail); --scene-packet: var(--d-scene-packet);
+  --scene-packet-alt: var(--d-scene-packet-alt);
 }
 :root[data-theme="light"] { color-scheme: light; }
 
@@ -129,6 +169,12 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   color: var(--muted);
   margin-bottom: 14px;
 }
+/* Numeração das seções da home. Decorativa: aria-hidden no markup, porque
+   "01 Projetos" não ajuda em nada quem ouve a página. */
+.eyebrow-num {
+  color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.eyebrow-num::after { content: " — "; color: var(--muted); }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -138,12 +184,44 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   border-bottom: 1px solid var(--line);
 }
 .site-header .container { display: flex; align-items: center; gap: 16px; height: 64px; }
+
+/* Fica sobre a borda de baixo do cabeçalho, não numa faixa própria: ocupa
+   zero altura no layout. */
+.read-progress {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--accent); transform-origin: 0 50%; scale: 0 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .read-progress {
+      animation: read-progress linear forwards;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes read-progress { from { scale: 0 1; } to { scale: 1 1; } }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 600; }
 .brand img { width: 32px; height: 32px; }
 .brand span { font-family: var(--serif); font-size: 1.05rem; }
 .nav { margin-left: auto; display: none; gap: 24px; }
 .nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
-@media (min-width: 760px) { .nav { display: flex; } }
+@media (min-width: 760px) { .nav { display: flex; align-items: center; } }
+
+/* CTA da nav: a única ação com contorno no cabeçalho, para quem já decidiu
+   falar comigo e não quer rolar até o rodapé. */
+.cta-long { display: none; }
+@media (min-width: 760px) {
+  .cta-long { display: inline; }
+  .cta-short { display: none; }
+  .nav-cta {
+    color: var(--text); font-weight: 600;
+    padding: 9px 16px; border: 1px solid var(--control-border);
+    border-radius: var(--radius); margin-left: -4px;
+  }
+}
+@media (hover: hover) and (min-width: 760px) {
+  .nav-cta:hover { background: var(--accent-soft); color: var(--text); }
+}
 .controls { display: flex; gap: 6px; margin-left: auto; }
 @media (min-width: 760px) { .controls { margin-left: 16px; } }
 .icon-btn {
@@ -202,7 +280,30 @@ section { padding: 72px 0; }
 
 /* Hero */
 .hero { padding-top: 64px; }
+.hero > .container { display: grid; gap: 20px; }
+@media (min-width: 860px) { .hero > .container { grid-template-columns: minmax(0, 1fr) minmax(0, 310px); gap: 32px; } }
 @media (min-width: 720px) { .hero { padding-top: 120px; padding-bottom: 152px; } }
+/* Selo de disponibilidade. O ponto pulsa devagar: é o único movimento do
+   hero fora da cena 3D, e some em prefers-reduced-motion. */
+.availability {
+  display: inline-flex; align-items: center; gap: 9px;
+  margin: 0 0 20px; padding: 6px 14px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--accent-soft); color: var(--text);
+  font: 600 .78rem var(--sans); letter-spacing: .02em;
+}
+.availability::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .availability::before { animation: availability-pulse 2.4s ease-in-out infinite; }
+}
+@keyframes availability-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  70%      { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
 .hero .role { font: 500 1.15rem var(--sans); color: var(--muted); margin-bottom: 24px; }
 /* 500 é o peso mais leve de Source Serif 4 que o site carrega; em 400 o navegador
    cairia no 500 de qualquer jeito, mas a fonte de fallback renderizaria 400 de verdade. */
@@ -254,6 +355,9 @@ section { padding: 72px 0; }
 .card-body p { color: var(--muted); }
 .card .card-links { margin-top: auto; }
 .kind { font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
+/* A disciplina do projeto vem antes do resto da linha: quem bate o olho na
+   grade lê Fullstack / Dados / API / IA sem precisar ler os parágrafos. */
+.kind-tag { color: var(--text); font-weight: 600; }
 
 /* About */
 .about { display: grid; gap: 40px; }
@@ -411,4 +515,209 @@ section { padding: 72px 0; }
 @media (min-width: 720px) {
   .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding-bottom: 32px; }
   .timeline .tl-when { margin-bottom: 0; padding-top: 2px; }
+}
+
+.portfolio-stack {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  width: min(100%, 320px);
+  padding: 34px 16px;
+  isolation: isolate;
+}
+
+.portfolio-stack > div {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: min(100%, 235px);
+  min-height: 62px;
+  padding: 10px;
+  border-radius: var(--radius);
+  transform: translateY(var(--offset)) skewY(-8deg);
+  font-weight: 700;
+}
+
+.portfolio-interface { --offset: -34px; --start: -76px; z-index: 2; background: var(--accent); color: var(--bg); }
+.portfolio-api { --offset: 8px; --start: 5px; z-index: 1; background: var(--accent-soft); color: var(--text); }
+.portfolio-database { --offset: 50px; --start: 90px; background: var(--surface); color: var(--text); box-shadow: 0 7px 22px rgb(0 0 0 / .1); }
+
+.portfolio-match, .portfolio-request {
+  margin: 20px 0 24px;
+  padding: clamp(14px, 4vw, 24px);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.portfolio-match .portfolio-match-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portfolio-match-steps li {
+  box-shadow: inset 0 3px var(--accent);
+  padding-top: 10px;
+}
+
+.portfolio-match-steps strong, .portfolio-payload strong { display: block; margin-bottom: 4px; }
+.portfolio-match-steps li:nth-child(2) { --delay: 300ms; }
+.portfolio-match-steps li:nth-child(3) { --delay: 600ms; }
+
+.portfolio-roles { display: flex; flex-wrap: wrap; gap: 8px; }
+.portfolio-roles button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.portfolio-roles button[aria-pressed="true"] { background: var(--accent-soft); font-weight: 700; }
+.portfolio-connection {
+  display: grid;
+  grid-template-columns: auto minmax(12px, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+  font-weight: 700;
+}
+.portfolio-connection i { height: 3px; background: var(--accent); transform-origin: left; }
+.portfolio-payload { padding: 12px; background: var(--accent-soft); border-radius: var(--radius); }
+.portfolio-payload p { margin: 0; }
+
+@media (max-width: 859px) {
+  .portfolio-stack {
+    justify-self: start;
+    width: min(100%, 245px);
+    padding-inline: 12px;
+  }
+  .portfolio-stack > div { min-height: 54px; }
+  /* A largura de 245px e do empilhamento em cartoes. Com a cena 3D os rotulos
+     ficam ao lado, e espremer a coluna fazia "Banco de dados" quebrar em duas
+     linhas e cobrir o rotulo de cima. */
+  .portfolio-stack:has(.portfolio-three[data-ready]) {
+    width: min(100%, 320px);
+  }
+  .portfolio-stack:has(.portfolio-three[data-ready]) > div { font-size: .78rem; }
+}
+
+@media (max-width: 579px) {
+  .portfolio-match .portfolio-match-steps { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .portfolio-match-steps li { box-shadow: inset 3px 0 var(--accent); padding: 0 0 0 12px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-stack[data-entered] > div { animation: assemble 1s ease-out both; }
+  .portfolio-match[data-entered] li { animation: introduce 540ms ease-out var(--delay, 0ms) both; }
+  .portfolio-request[data-entered] .portfolio-connection i { animation: connect 700ms ease-out both; }
+}
+
+@keyframes assemble { from { transform: translateY(var(--start)) skewY(-8deg); opacity: .3; } }
+@keyframes introduce { from { transform: translateY(8px); opacity: .35; } }
+@keyframes connect { from { transform: scaleX(0); } }
+
+
+.weighing-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.weighing-visual { position: relative; overflow: hidden; }
+.weighing-model { position: absolute; inset: 0 auto 0 0; width: 53.333%; height: 100%; pointer-events: none; }
+
+.portfolio-three {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  aspect-ratio: 2 / 1;
+  margin: 0 auto;
+  opacity: 0;
+}
+.portfolio-three[data-ready] { opacity: 1; }
+/* Com o WebGL de pe, cada rotulo deixa de ser um cartao e vai para a linha da
+   sua placa: o --y vem da projecao da propria placa, em portfolio-three.js. */
+.portfolio-stack:has(.portfolio-three[data-ready]) {
+  grid-template-columns: minmax(0, 170px) minmax(0, 1fr);
+  justify-items: stretch;
+  padding: 0;
+  column-gap: 10px;
+}
+.portfolio-stack:has(.portfolio-three[data-ready]) > div {
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* O bloco esta posicionado na coluna 2 do grid, entao a celula ja e o bloco
+     de contencao: left: 0 encosta no comeco da coluna, nao no do container. */
+  position: absolute;
+  top: var(--y);
+  left: 0;
+  transform: translateY(-50%);
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  font-size: .82rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  animation: none;
+}
+/* Fio que liga o rotulo a placa. */
+.portfolio-stack:has(.portfolio-three[data-ready]) > div::before {
+  content: "";
+  width: 12px;
+  height: 1px;
+  flex: none;
+  background: var(--accent);
+  opacity: .55;
+}
+.portfolio-stack .portfolio-three { position: absolute; inset: 0; margin: auto; }
+.portfolio-stack .portfolio-three[data-ready] {
+  position: static;
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: 170px;
+  aspect-ratio: 1;
+}
+.portfolio-match .portfolio-three, .portfolio-request .portfolio-three { margin-block: 0 12px; }
+.portfolio-three[data-failed] { display: none; }
+
+.weighing-readings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin: 16px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.weighing-readings dt {
+  color: var(--muted);
+}
+
+.weighing-readings dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.weighing-readings div:last-child dd {
+  color: var(--accent);
+}
+
+@media (max-width: 420px) {
+  .weighing-readings div:last-child {
+    flex-basis: 100%;
+  }
 }

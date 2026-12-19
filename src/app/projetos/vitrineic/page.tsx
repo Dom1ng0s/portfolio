@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { CaseSummary } from "@/components/case-summary";
 import { PageMeta } from "@/components/page-meta";
+import { MatchingScene } from "@/components/portfolio-scenes";
 
 const META = {
   pt: {
@@ -53,7 +54,8 @@ export default function Page() {
             <p lang="en">VitrineIC came out of the Programação 3 and ACE 1 courses to be that place: a public catalogue of the projects and skills of the people studying there, and a formal route for a company, a public body or a professor to open a request and reach a student.</p>
           </section>
           <section>
-            <h2><span lang="pt">Como funciona</span><span lang="en">How it works</span></h2>
+            <h2 id="como-funciona"><span lang="pt">Como funciona</span><span lang="en">How it works</span></h2>
+            <MatchingScene />
             <p lang="pt">São três papéis numa mesma base. O <strong>estudante</strong> faz o cadastro institucional, declara competências, idiomas e projetos, e se candidata ou responde a convites. O <strong>solicitante</strong> — empresa, ONG, órgão público ou professor — cadastra a organização e publica uma demanda com área, escopo, prazo e as competências que precisa. A <strong>curadoria</strong> tria cada demanda, vê um ranking de quem encaixa e sugere com justificativa.</p>
             <p lang="pt">A regra que organiza tudo é o aceite duplo: candidatura pressupõe o aceite do solicitante, convite pressupõe o aceite do estudante, e o contato de ninguém sai da API antes dos dois lados aceitarem. Isso não é um botão escondido na interface — é condição na consulta SQL que monta a resposta. O algoritmo ordena os perfis por cobertura das competências exigidas; quem decide continua sendo uma pessoa da curadoria.</p>
             <p lang="pt">O frontend é React com TypeScript, e a API é Fastify sobre PostgreSQL. Um único processo Node serve a API em <code>/api</code> e o frontend compilado, então a publicação é um serviço só, com uma URL.</p>

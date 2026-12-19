@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { CaseSummary } from "@/components/case-summary";
 import { PageMeta } from "@/components/page-meta";
+import { RastriaScene } from "@/components/portfolio-scenes";
 
 /* Gerado de projetos/rastria/index.html por scripts/html-to-tsx.mjs na
    migração para o Next.js. O conteúdo é o mesmo; mudaram os caminhos
@@ -62,7 +63,8 @@ export default function Page() {
             <p lang="en">At the Alagoas Military Police, each officer’s health and fitness data is scattered across separate records. RastrIA brings those records into a single platform built for institutional use (B2B/B2G): there’s no public sign-up, and accounts are provisioned by the institution itself.</p>
           </section>
           <section>
-            <h2><span lang="pt">Stack e arquitetura</span><span lang="en">Stack and architecture</span></h2>
+            <h2 id="arquitetura"><span lang="pt">Stack e arquitetura</span><span lang="en">Stack and architecture</span></h2>
+            <RastriaScene />
             <p lang="pt">O sistema tem duas metades: a que guarda e protege os dados, feita em Django, e a tela que o usuário vê no navegador, feita em React. A primeira é uma API em Django REST Framework; a segunda, uma aplicação de página única com Vite e Tailwind. Os dois vivem no mesmo repositório (<code>backend/</code> e <code>frontend/</code>) e o deploy é feito no Railway. No time, trabalho nas duas pontas.</p>
             <p lang="en">The system has two halves: the one that stores and protects the data, built in Django, and the screen the user sees in the browser, built in React. The first is a Django REST Framework API; the second, a single-page app with Vite and Tailwind. Both live in the same repository (<code>backend/</code> and <code>frontend/</code>) and are deployed on Railway. I work on both ends of the stack.</p>
           </section>

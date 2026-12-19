@@ -27,9 +27,19 @@ export function SiteHeader() {
             <span lang="pt">Sobre</span>
             <span lang="en">About</span>
           </Link>
-          <Link href="/#contato">
-            <span lang="pt">Contato</span>
-            <span lang="en">Contact</span>
+          {/* Último item da nav e, a partir de 760px, o único com cara de botão:
+             quem decidiu falar comigo não precisa rolar até o fim da página. */}
+          {/* No celular a nav é uma linha de três abas de larguras iguais, e
+             "Vamos conversar" espremeria as outras duas; lá o rótulo curto. */}
+          <Link className="nav-cta" href="/#contato">
+            <span lang="pt">
+              <span className="cta-long">Vamos conversar</span>
+              <span className="cta-short">Contato</span>
+            </span>
+            <span lang="en">
+              <span className="cta-long">Let’s talk</span>
+              <span className="cta-short">Contact</span>
+            </span>
           </Link>
         </nav>
 
@@ -70,6 +80,11 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+
+      {/* Progresso de leitura. É só CSS (animation-timeline: scroll()), sem
+         listener de scroll: onde o navegador não suporta, a barra fica em
+         escala 0 e simplesmente não aparece. */}
+      <div className="read-progress" aria-hidden="true" />
     </header>
   );
 }

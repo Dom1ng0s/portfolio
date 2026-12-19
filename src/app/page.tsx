@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageMeta } from "@/components/page-meta";
+import { PortfolioStory } from "@/components/portfolio-story";
 
 const META = {
   pt: {
@@ -22,51 +23,66 @@ export default function Home() {
       {/* Hero */}
       <section className="hero" id="top">
         <div className="container">
-          <h1>Davi Domingos de Oliveira</h1>
-          <p className="role">Fullstack Developer</p>
-          <p className="lede">
-            <span lang="pt">
-              Construo sistemas web de ponta a ponta, do banco de dados à
-              interface, para problemas que vi de perto.
-            </span>
-            <span lang="en">
-              I build web systems end to end, from the database to the
-              interface, for problems I’ve seen up close.
-            </span>
-          </p>
-          <p className="meta">
-            <span lang="pt">
-              Ciência da Computação na UFAL · Maceió, AL · Aberto a estágio
-              remoto ou presencial
-            </span>
-            <span lang="en">
-              Computer Science at UFAL · Maceió, Brazil · Open to remote or
-              on-site internships
-            </span>
-          </p>
-          <div className="actions">
-            <a
-              className="btn btn-primary"
-              href="/assets/davi-oliveira-curriculo.pdf"
-              target="_blank"
-              rel="noopener"
-            >
-              <span lang="pt">Currículo (PDF)</span>
-              <span lang="en">Résumé (PDF)</span>
-            </a>
+          <div className="hero-intro">
+            {/* Primeira pergunta de quem recruta: está disponível? Fica acima
+               do nome para ser respondida antes da primeira rolagem. */}
+            <p className="availability">
+              <span lang="pt">Disponível para estágio</span>
+              <span lang="en">Available for an internship</span>
+            </p>
+            <h1>Davi Domingos de Oliveira</h1>
+            <p className="role">Fullstack Developer</p>
+            <p className="lede">
+              <span lang="pt">
+                Construo sistemas web de ponta a ponta, do banco de dados à
+                interface, para problemas que vi de perto.
+              </span>
+              <span lang="en">
+                I build web systems end to end, from the database to the
+                interface, for problems I’ve seen up close.
+              </span>
+            </p>
+            <p className="meta">
+              <span lang="pt">
+                Ciência da Computação na UFAL · Maceió, AL · Remoto ou
+                presencial
+              </span>
+              <span lang="en">
+                Computer Science at UFAL · Maceió, Brazil · Remote or on-site
+              </span>
+            </p>
+            <div className="actions">
+              <a
+                className="btn btn-primary"
+                href="/assets/davi-oliveira-curriculo.pdf"
+                target="_blank"
+                rel="noopener"
+              >
+                <span lang="pt">Currículo (PDF)</span>
+                <span lang="en">Résumé (PDF)</span>
+              </a>
+              {/* Quem não quer o PDF quer ver o que foi construído: a segunda
+                 rota sai do hero em vez de depender da rolagem. */}
+              <Link className="btn" href="/#projetos">
+                <span lang="pt">Ver projetos</span>
+                <span lang="en">See projects</span>
+                <span aria-hidden="true">↓</span>
+              </Link>
+            </div>
+            <div className="minor-links">
+              <a
+                href="https://www.linkedin.com/in/davidomingosdeoliveira/"
+                rel="noopener"
+              >
+                LinkedIn
+              </a>
+              <a href="https://github.com/Dom1ng0s" rel="noopener">
+                github.com/Dom1ng0s
+              </a>
+              <a href="mailto:odomingosdavi@gmail.com">odomingosdavi@gmail.com</a>
+            </div>
           </div>
-          <div className="minor-links">
-            <a
-              href="https://www.linkedin.com/in/davidomingosdeoliveira/"
-              rel="noopener"
-            >
-              LinkedIn
-            </a>
-            <a href="https://github.com/Dom1ng0s" rel="noopener">
-              github.com/Dom1ng0s
-            </a>
-            <a href="mailto:odomingosdavi@gmail.com">odomingosdavi@gmail.com</a>
-          </div>
+          <PortfolioStory />
         </div>
       </section>
 
@@ -77,6 +93,7 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">
+              <span className="eyebrow-num" aria-hidden="true">01</span>
               <span lang="pt">Projetos</span>
               <span lang="en">Projects</span>
             </p>
@@ -90,10 +107,12 @@ export default function Home() {
             <div className="featured-body">
               <p className="kind">
                 <span lang="pt">
-                  Destaque · Projeto em equipe · Em desenvolvimento
+                  <b className="kind-tag">Fullstack</b> · Destaque · Em equipe ·
+                  Em desenvolvimento
                 </span>
                 <span lang="en">
-                  Featured · Team project · In development
+                  <b className="kind-tag">Fullstack</b> · Featured · Team ·
+                  In development
                 </span>
               </p>
               <h3>RastrIA</h3>
@@ -166,15 +185,21 @@ export default function Home() {
                 src="/assets/img/sistema-gado/rebanho.webp"
                 srcSet="/assets/img/sistema-gado/rebanho-700.webp 700w, /assets/img/sistema-gado/rebanho.webp 1400w"
                 sizes="(min-width: 1140px) 498px, (min-width: 720px) 46vw, calc(100vw - 32px)"
-                alt="Tela de rebanho do Sistema-Gado"
+                alt="Tela de gestão do rebanho do Sistema-Gado, com o total de animais, o ganho de peso médio e o alerta dos animais que engordam pouco"
                 width={1400}
                 height={900}
                 loading="lazy"
               />
               <div className="card-body">
                 <p className="kind">
-                  <span lang="pt">Individual · Da fazenda da família</span>
-                  <span lang="en">Solo · From my family’s farm</span>
+                  <span lang="pt">
+                    <b className="kind-tag">Fullstack</b> · Individual · Da
+                    fazenda da família
+                  </span>
+                  <span lang="en">
+                    <b className="kind-tag">Fullstack</b> · Solo · From my
+                    family’s farm
+                  </span>
                 </p>
                 <h3>Sistema-Gado</h3>
                 <p>
@@ -228,8 +253,14 @@ export default function Home() {
               />
               <div className="card-body">
                 <p className="kind">
-                  <span lang="pt">Individual · Rodando diariamente</span>
-                  <span lang="en">Solo · Runs daily</span>
+                  <span lang="pt">
+                    <b className="kind-tag">Dados e automação</b> · Individual ·
+                    Rodando diariamente
+                  </span>
+                  <span lang="en">
+                    <b className="kind-tag">Data &amp; automation</b> · Solo ·
+                    Runs daily
+                  </span>
                 </p>
                 <h3>Gado-Scraper</h3>
                 <p>
@@ -283,8 +314,14 @@ export default function Home() {
               />
               <div className="card-body">
                 <p className="kind">
-                  <span lang="pt">Em equipe · Instituto de Computação</span>
-                  <span lang="en">Team · Institute of Computing</span>
+                  <span lang="pt">
+                    <b className="kind-tag">Banco de dados e API</b> · Em equipe ·
+                    Instituto de Computação
+                  </span>
+                  <span lang="en">
+                    <b className="kind-tag">Database &amp; API</b> · Team ·
+                    Institute of Computing
+                  </span>
                 </p>
                 <h3>VitrineIC</h3>
                 <p>
@@ -329,8 +366,14 @@ export default function Home() {
               <div className="radar-visual" role="img" aria-label="Fontes de vagas passam pelo crivo compartilhado antes de chegar ao WhatsApp"><div className="sources"><span>Gupy</span><span>Inhire</span><span>Sólides</span><span>Greenhouse</span><span>Lever</span><span>Workable</span><span>UFAL · FAPEAL</span></div><div className="flow"><span>Fontes</span><b>→</b><span>Crivo</span><b>→</b><span>WhatsApp</span></div><div className="result">37 oportunidades entregues · 0 candidaturas registradas em 16/11/2026</div></div>
               <div className="card-body">
                 <p className="kind">
-                  <span lang="pt">Individual · Cinco agentes, rodando toda semana</span>
-                  <span lang="en">Solo · Five agents, running every week</span>
+                  <span lang="pt">
+                    <b className="kind-tag">Automação com IA</b> · Individual ·
+                    Cinco agentes, rodando toda semana
+                  </span>
+                  <span lang="en">
+                    <b className="kind-tag">AI automation</b> · Solo · Five
+                    agents, running every week
+                  </span>
                 </p>
                 <h3>Radar de Vagas</h3>
                 <p>
@@ -386,6 +429,7 @@ export default function Home() {
           />
           <div>
             <p className="eyebrow">
+              <span className="eyebrow-num" aria-hidden="true">02</span>
               <span lang="pt">Sobre</span>
               <span lang="en">About</span>
             </p>
@@ -634,6 +678,7 @@ export default function Home() {
       <section id="contato" className="contact">
         <div className="container">
           <p className="eyebrow">
+            <span className="eyebrow-num" aria-hidden="true">03</span>
             <span lang="pt">Contato</span>
             <span lang="en">Contact</span>
           </p>

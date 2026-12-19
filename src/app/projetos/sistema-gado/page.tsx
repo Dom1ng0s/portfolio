@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { CaseSummary } from "@/components/case-summary";
 import { PageMeta } from "@/components/page-meta";
+import { WeighingDemo } from "./weighing-demo";
 
 /* Gerado de projetos/sistema-gado/index.html por scripts/html-to-tsx.mjs na
    migração para o Next.js. O conteúdo é o mesmo; mudaram os caminhos
@@ -60,6 +61,9 @@ export default function Page() {
             <h2><span lang="pt">Problema</span><span lang="en">Problem</span></h2>
             <p lang="pt">O controle do rebanho era feito em planilhas, que não calculavam o GMD (ganho médio diário de peso) de cada animal nem cruzavam as pesagens com o fluxo de caixa. Na prática, o produtor não sabia quais animais estavam crescendo abaixo do esperado. Num rebanho em que cada cabeça vale perto de R$ 2.000, um animal que não engorda passa meses consumindo pasto e suplemento sem dar retorno.</p>
             <p lang="en">Herd records lived in spreadsheets that didn’t calculate each animal’s ADG (average daily weight gain) or cross-reference weigh-ins with cash flow. In practice, the farmer couldn’t tell which animals were growing below target. When each head is worth close to R$ 2,000, an animal that isn’t gaining weight spends months eating pasture and supplements with no return.</p>
+          </section>
+          <section>
+            <WeighingDemo />
           </section>
           <section>
             <h2><span lang="pt">Decisão principal: cálculos no banco, não no Python</span><span lang="en">Key decision: compute in the database, not in Python</span></h2>
