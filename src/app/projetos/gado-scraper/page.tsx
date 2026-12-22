@@ -56,6 +56,10 @@ export default function Page() {
       <div className="container"><CaseSummary contribution={{ pt: 'Pipeline individual de coleta e histórico de cotações.', en: 'Solo pipeline for collecting and versioning prices.' }} evidence={{ pt: 'Execuções no GitHub Actions e histórico em commits.', en: 'GitHub Actions runs and a commit-backed history.' }} status={{ pt: 'Última coleta salva em 09/11/2026; o workflow precisa de correção.', en: 'Last snapshot saved on 9 Nov 2026; the workflow needs a fix.' }} /></div>
       <div className="container case-layout">
         <div className="case-main">
+          <figure className="case-cover" style={{ background: "#031e3e" }}>
+            <img src="/assets/img/capas/agro.webp" alt="" width="1488" height="681" />
+            <figcaption className="sr-only"><span lang="pt">Cotações das praças chegando ao banco de dados</span><span lang="en">Market prices flowing into the database</span></figcaption>
+          </figure>
           <section>
             <h2><span lang="pt">Problema</span><span lang="en">Problem</span></h2>
             <p lang="pt">No Brasil não existe um jeito oficial de um programa consultar o preço do boi, o que a área chama de API pública. Os preços das 33 praças (as regiões onde o boi é negociado) só existem em páginas do site da Scot Consultoria, feitas para gente ler, e o desenho dessas páginas muda com frequência. O Sistema-Gado precisava desses preços todo dia para calcular o valor do rebanho.</p>

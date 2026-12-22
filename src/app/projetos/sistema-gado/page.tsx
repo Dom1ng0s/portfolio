@@ -57,6 +57,10 @@ export default function Page() {
       <div className="container"><CaseSummary contribution={{ pt: 'Projeto individual: banco, backend e telas.', en: 'Solo project: database, backend and screens.' }} evidence={{ pt: 'Views SQL e telas do rebanho; números da base demo.', en: 'SQL views and herd screens; figures from demo data.' }} status={{ pt: 'Sem deploy ativo; roda localmente.', en: 'No live deployment; runs locally.' }} /></div>
       <div className="container case-layout">
         <div className="case-main">
+          <figure className="case-cover" style={{ background: "#031e3e" }}>
+            <img src="/assets/img/capas/agro.webp" alt="" width="1488" height="681" />
+            <figcaption className="sr-only"><span lang="pt">Pesagem, banco de dados e evolução do peso</span><span lang="en">Weighing, database and weight over time</span></figcaption>
+          </figure>
           <section>
             <h2><span lang="pt">Problema</span><span lang="en">Problem</span></h2>
             <p lang="pt">O controle do rebanho era feito em planilhas, que não calculavam o GMD (ganho médio diário de peso) de cada animal nem cruzavam as pesagens com o fluxo de caixa. Na prática, não dava para saber quais animais estavam crescendo abaixo do esperado. Num rebanho em que cada cabeça vale perto de R$ 2.000, um animal que não engorda passa meses consumindo pasto e suplemento sem dar retorno.</p>

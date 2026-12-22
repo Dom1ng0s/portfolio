@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageMeta } from "@/components/page-meta";
 import { PortfolioStory } from "@/components/portfolio-story";
-import { ProjectCard, ShotSlot, T } from "@/components/project-card";
+import { Cover, ProjectCard, T } from "@/components/project-card";
 
 const META = {
   pt: {
@@ -47,8 +47,8 @@ export default function Home() {
             <p className="role">Fullstack Developer</p>
             <p className="lede">
               <T
-                pt="Construo sistemas web de ponta a ponta para problemas reais, com automação e IA como diferencial."
-                en="I build end-to-end web systems for real problems, with automation and AI as my edge."
+                pt="Construo sistemas web do banco de dados à interface, para problemas reais. Onde dá para automatizar, uso automação e IA."
+                en="I build web systems, from the database to the interface, for real problems. Where something can be automated, I use automation and AI."
               />
             </p>
             <p className="meta">
@@ -104,16 +104,16 @@ export default function Home() {
             tag={{ pt: "Produto institucional", en: "Institutional product" }}
             kind={{ pt: "Em equipe · Em desenvolvimento", en: "Team · In development" }}
             problem={{
-              pt: "Os dados de saúde e desempenho físico dos policiais da PMAL ficam espalhados em registros separados, sem uma visão única para a instituição.",
-              en: "Health and fitness data for Alagoas Military Police officers is scattered across separate records, with no single view for the institution.",
+              pt: "Na PMAL, os dados de saúde e preparo físico de cada policial ficam em registros separados, e a instituição não consegue vê-los juntos.",
+              en: "At the Alagoas Military Police, each officer’s health and fitness data sits in separate records, and the institution can’t see them together.",
             }}
             built={{
-              pt: "Em equipe, uma plataforma institucional com API em Django REST e interface em React, com acesso separado por papel: o comando não vê dado clínico individual. Trabalho nas duas pontas.",
-              en: "As a team, an institutional platform with a Django REST API and a React interface, with role-based access: command staff never see individual clinical data. I work on both ends.",
+              pt: "Estou construindo com a equipe uma plataforma que junta esses prontuários, com API em Django REST e interface em React. Cada papel vê só o que pode: o comando não enxerga dado clínico individual. Trabalho nas duas pontas.",
+              en: "My team and I are building a platform that brings those records together, with a Django REST API and a React interface. Each role sees only what it should: command staff can’t see individual clinical data. I work on both ends.",
             }}
             result={{
-              pt: "Auditoria de acessibilidade em 30 rotas gerou 18 correções, e a verificação virou teste automático para evitar regressão. O MVP está em desenvolvimento, com versão de testes no ar.",
-              en: "An accessibility audit of 30 routes produced 18 fixes, and the checks became automated tests to prevent regressions. The MVP is in development, with a test build online.",
+              pt: "A auditoria de acessibilidade passou pelas 30 rotas e gerou 18 correções. Boa parte da verificação virou teste automático, para o problema não voltar. O MVP está em desenvolvimento, com uma versão de testes no ar.",
+              en: "The accessibility audit went through all 30 routes and led to 18 fixes. Much of the checking became automated tests, so the problems don’t come back. The MVP is in development, with a test build online.",
             }}
             stack={["Django", "Django REST Framework", "React", "Tailwind"]}
             links={[
@@ -121,7 +121,7 @@ export default function Home() {
               { href: "https://rastria.up.railway.app/", label: { pt: "Demo", en: "Demo" }, context: "RastrIA" },
               { href: "https://github.com/Dom1ng0s/RastrIA", label: { pt: "Código no GitHub", en: "Code on GitHub" }, context: "RastrIA" },
             ]}
-            visual={<img className="card-img" src="/assets/img/rastria/landing-700.webp" srcSet="/assets/img/rastria/landing-700.webp 700w, /assets/img/rastria/landing.webp 1400w" sizes="(min-width: 860px) 560px, calc(100vw - 32px)" alt="Página inicial do RastrIA" width={1400} height={793} loading="lazy" />}
+            visual={<Cover art="rastria" alt="Ilustração: fichas de saúde e treino reunidas num prontuário protegido" shot={{ src: "/assets/img/rastria/landing-700.webp", alt: "Página inicial do RastrIA", width: 700, height: 397 }} />}
           />
 
           <ProjectCard
@@ -130,23 +130,23 @@ export default function Home() {
             tag={{ pt: "Plataforma web", en: "Web platform" }}
             kind={{ pt: "Em equipe · Instituto de Computação", en: "Team · Institute of Computing" }}
             problem={{
-              pt: "Quem precisa de software não tinha onde encontrar os estudantes e projetos do Instituto de Computação, e o contato dependia de quem conhecia quem.",
-              en: "People who needed software had nowhere to find the Institute of Computing’s students and projects, so contact depended on who knew whom.",
+              pt: "Quem precisava de software não sabia onde achar os estudantes do Instituto de Computação. O contato dependia de quem conhecia quem.",
+              en: "People who needed software didn’t know where to find Institute of Computing students. Contact depended on who knew whom.",
             }}
             built={{
-              pt: "Em equipe de três, um catálogo público e um fluxo de demandas em React, Fastify e PostgreSQL. Cuidei do banco de dados e da condução técnica.",
-              en: "In a team of three, a public catalog and a request flow in React, Fastify and PostgreSQL. I owned the database and the technical lead.",
+              pt: "Em três pessoas, fizemos um catálogo público e um fluxo de demandas em React, Fastify e PostgreSQL. Fiquei com o banco de dados e a condução técnica.",
+              en: "Three of us built a public catalog and a request flow in React, Fastify and PostgreSQL. I took the database and the technical lead.",
             }}
             result={{
-              pt: "Migrei JSON guardado em texto para 39 tabelas normalizadas (3FN). O contato só é liberado pela API depois que os dois lados aceitam.",
-              en: "I migrated JSON stored as text into 39 normalized tables (3NF). The API releases contact details only after both sides accept.",
+              pt: "A primeira versão guardava JSON em campos de texto, e eu migrei tudo para 39 tabelas em 3FN. A API só libera o contato depois que os dois lados aceitam.",
+              en: "The first version kept JSON in text fields, and I migrated it all to 39 tables in 3NF. The API releases contact details only after both sides accept.",
             }}
             stack={["React", "TypeScript", "Fastify", "PostgreSQL", "Vitest"]}
             links={[
               { href: "/projetos/vitrineic/", label: { pt: "Estudo de caso", en: "Case study" }, context: "VitrineIC" },
               { href: "https://github.com/Dom1ng0s/VitrineIC", label: { pt: "Código no GitHub", en: "Code on GitHub" }, context: "VitrineIC" },
             ]}
-            visual={<img className="card-img" src="/assets/img/vitrineic/catalogo-700.webp" srcSet="/assets/img/vitrineic/catalogo-700.webp 700w, /assets/img/vitrineic/catalogo.webp 1400w" sizes="(min-width: 860px) 560px, calc(100vw - 32px)" alt="Catálogo público de projetos do VitrineIC" width={1400} height={875} loading="lazy" />}
+            visual={<Cover art="vitrineic" alt="Ilustração: projetos de estudantes se encaixando no pedido de uma organização" shot={{ src: "/assets/img/vitrineic/catalogo-700.webp", alt: "Catálogo público de projetos do VitrineIC", width: 700, height: 438 }} />}
           />
 
           <div className="grid">
@@ -155,26 +155,21 @@ export default function Home() {
               tag={{ pt: "Automação com IA", en: "AI automation" }}
               kind={{ pt: "Individual · Cinco agentes", en: "Solo · Five agents" }}
               problem={{
-                pt: "Encontrar estágio compatível exigia ler cada vaga até o fim atrás do requisito que me eliminava.",
-                en: "Finding a matching internship meant reading every posting to the end, hunting for the requirement that ruled me out.",
+                pt: "Eu lia cada vaga até o fim só para achar, no último parágrafo, o requisito que me eliminava.",
+                en: "I kept reading postings to the end only to find, in the last paragraph, the requirement that ruled me out.",
               }}
               built={{
-                pt: "Agentes que varrem sites de vagas e editais, aplicam o mesmo critério e só me chamam no WhatsApp quando há algo a fazer.",
-                en: "Agents that scan job sites and public calls, apply the same rules and message me on WhatsApp only when there is something to do.",
+                pt: "Montei agentes que varrem sites de vagas e editais, aplicam o mesmo critério e só me chamam no WhatsApp quando tenho algo a fazer.",
+                en: "I set up agents that scan job sites and public calls, apply the same rules and message me on WhatsApp only when I have something to do.",
               }}
               result={{
-                pt: "Aprendi que o gargalo era enviar a candidatura, não achar a vaga, e criei um agente que monta o kit de envio.",
-                en: "I learned the bottleneck was sending applications, not finding them, so I added an agent that assembles the application kit.",
+                pt: "Achar vaga não era o problema. Eu travava na hora de me candidatar, então criei um agente que monta o kit de envio.",
+                en: "Finding openings wasn’t the problem. I got stuck when it was time to apply, so I added an agent that puts the application kit together.",
               }}
               stack={["Python", "OpenBot", "MCP", "JSON Schema"]}
               links={[{ href: "/projetos/radar-de-vagas/", label: { pt: "Estudo de caso", en: "Case study" }, context: "Radar de Vagas" }]}
               note={{ pt: "Código ainda não publicado", en: "Code not published yet" }}
-              visual={
-                <div className="radar-visual" aria-hidden="true">
-                  <div className="sources">{["Gupy", "Inhire", "Sólides", "Greenhouse", "Lever", "Workable", "UFAL · FAPEAL"].map((source) => <span key={source}>{source}</span>)}</div>
-                  <div className="flow"><span><T pt="Fontes" en="Sources" /></span><b>→</b><span><T pt="Crivo" en="Screening" /></span><b>→</b><span>WhatsApp</span></div>
-                </div>
-              }
+              visual={<Cover art="radar" alt="Ilustração: um radar encontra vagas, um filtro separa as compatíveis e o celular recebe o aviso" />}
             />
 
             <ProjectCard
@@ -182,16 +177,16 @@ export default function Home() {
               tag={{ pt: "Banco de dados e coleta", en: "Database and data collection" }}
               kind={{ pt: "Individual · Sistema-Gado e Gado-Scraper", en: "Solo · Sistema-Gado and Gado-Scraper" }}
               problem={{
-                pt: "Planilhas não calculavam o ganho de peso de cada animal, e o preço do boi não tinha fonte oficial que um programa pudesse consultar.",
-                en: "Spreadsheets did not calculate each animal’s weight gain, and cattle prices had no official source a program could query.",
+                pt: "A planilha não calculava quanto cada animal engordava, e não havia fonte oficial de preço do boi que um programa pudesse consultar.",
+                en: "The spreadsheet didn’t work out how much weight each animal gained, and there was no official cattle price source a program could query.",
               }}
               built={{
-                pt: "Um sistema em Flask e PostgreSQL para rebanho e caixa, e um coletor em Python que busca cotações de 33 praças pelo GitHub Actions.",
-                en: "A Flask and PostgreSQL system for herd and cash flow, and a Python collector that fetches prices from 33 markets through GitHub Actions.",
+                pt: "Fiz um sistema em Flask e PostgreSQL para rebanho e caixa, e um coletor em Python que busca o preço em 33 praças pelo GitHub Actions.",
+                en: "I built a Flask and PostgreSQL system for the herd and cash flow, plus a Python collector that fetches prices from 33 markets through GitHub Actions.",
               }}
               result={{
-                pt: "Testei e rejeitei uma sugestão de IA que não performava e calculei o ganho de peso numa view SQL. O coletor somou 171 coletas em 181 dias (até 26/06/2026).",
-                en: "I tested and rejected an AI suggestion that did not perform, then computed weight gain in a SQL view. The collector logged 171 snapshots in 181 days (up to 26 Jun 2026).",
+                pt: "Testei uma sugestão de IA para o ganho de peso, ela não performou e eu descartei. O cálculo ficou numa view SQL. Até 26/06/2026, o coletor somava 171 coletas em 181 dias.",
+                en: "I tried an AI suggestion for the weight gain math, it didn’t perform and I dropped it. The calculation lives in a SQL view. By 26 Jun 2026, the collector had 171 snapshots over 181 days.",
               }}
               stack={["Flask", "PostgreSQL", "Python", "pandas", "GitHub Actions"]}
               links={[
@@ -200,12 +195,7 @@ export default function Home() {
                 { href: "https://github.com/Dom1ng0s/sistema_gado", label: { pt: "Código: sistema", en: "Code: system" }, context: "Sistema-Gado" },
                 { href: "https://github.com/Dom1ng0s/Gado-Scraper", label: { pt: "Código: coletor", en: "Code: collector" }, context: "Gado-Scraper" },
               ]}
-              visual={
-                <div className="shot-pair">
-                  <img className="card-img" src="/assets/img/sistema-gado/rebanho-700.webp" alt="Tela de rebanho do Sistema-Gado, com ganho de peso médio e alertas" width={700} height={450} loading="lazy" />
-                  <img className="card-img" src="/assets/img/gado-scraper/workflow-700.webp" alt="Execução do workflow do Gado-Scraper no GitHub Actions" width={700} height={382} loading="lazy" />
-                </div>
-              }
+              visual={<Cover art="agro" alt="Ilustração: gado na balança, banco de dados com cotações e gráfico de ganho de peso" shot={{ src: "/assets/img/sistema-gado/rebanho-700.webp", alt: "Tela de rebanho do Sistema-Gado", width: 700, height: 450 }} inset={{ src: "/assets/img/gado-scraper/workflow-700.webp", alt: "Execução do workflow do Gado-Scraper no GitHub Actions", width: 700, height: 382 }} />}
             />
           </div>
 
@@ -217,20 +207,20 @@ export default function Home() {
               tag={{ pt: "Automação com IA", en: "AI automation" }}
               kind={{ pt: "Individual · Ferramenta de terminal", en: "Solo · Command-line tool" }}
               problem={{
-                pt: "Adaptar o currículo à mão para cada vaga é lento e repetitivo.",
-                en: "Tailoring a résumé by hand for every job posting is slow and repetitive.",
+                pt: "Ajustar o currículo à mão para cada vaga toma tempo.",
+                en: "Adjusting a résumé by hand for each posting takes time.",
               }}
               built={{
-                pt: "Programa de terminal que usa o Gemini para gerar um PDF adaptado à vaga, a partir do currículo em JSON.",
-                en: "A terminal program that uses Gemini to turn a JSON résumé into a PDF tailored to the posting.",
+                pt: "Um programa de terminal lê o currículo em JSON e usa o Gemini para gerar um PDF ajustado à vaga.",
+                en: "A terminal program reads the résumé in JSON and uses Gemini to produce a PDF fitted to the posting.",
               }}
               result={{
-                pt: "O prompt proíbe inventar informações. Cache e backoff tratam o limite de requisições.",
-                en: "The prompt forbids making things up. Caching and backoff handle the rate limit.",
+                pt: "O prompt proíbe inventar informação. Quando a API limita as requisições, o programa espera e tenta de novo, e guarda em cache o que já gerou.",
+                en: "The prompt forbids making things up. When the API rate limits, the program waits and retries, and it caches what it has already generated.",
               }}
               stack={["Python", "Gemini API"]}
               links={[{ href: "https://github.com/Dom1ng0s/polymorph", label: { pt: "Código no GitHub", en: "Code on GitHub" }, context: "Polymorph" }]}
-              visual={<ShotSlot flow={{ pt: "Currículo + vaga → PDF adaptado", en: "Résumé + job posting → tailored PDF" }} />}
+              visual={<Cover art="polymorph" alt="Ilustração: currículo e vaga passam por um modelo de IA e saem como um PDF ajustado" />}
             />
 
             <ProjectCard
@@ -239,20 +229,20 @@ export default function Home() {
               tag={{ pt: "IA na engenharia", en: "AI in engineering" }}
               kind={{ pt: "Individual · Claude Code", en: "Solo · Claude Code" }}
               problem={{
-                pt: "Pedir revisão de código num chat dá respostas soltas, sem um processo que se repita.",
-                en: "Asking a chat to review code gives loose answers, with no process you can repeat.",
+                pt: "Pedir revisão de código num chat dá uma resposta diferente a cada vez, sem processo.",
+                en: "Asking a chat to review code gets a different answer every time, with no process.",
               }}
               built={{
-                pt: "Skills para o Claude Code que rodam auditoria, testes, documentação e checagem pré-deploy no terminal.",
-                en: "Claude Code skills that run audits, tests, documentation and pre-deploy checks in the terminal.",
+                pt: "Escrevi skills para o Claude Code que fazem auditoria, testes, documentação e checagem antes do deploy, direto no terminal.",
+                en: "I wrote Claude Code skills that handle audits, tests, documentation and pre-deploy checks right in the terminal.",
               }}
               result={{
-                pt: "IA usada como ferramenta, com processo definido e verificação.",
-                en: "AI used as a tool, with a defined process and verification.",
+                pt: "Cada tarefa segue os mesmos passos, e o resultado passa por verificação.",
+                en: "Each task follows the same steps, and the output gets checked.",
               }}
               stack={["Claude Code", "Python"]}
               links={[{ href: "https://github.com/Dom1ng0s/Claude-Skills", label: { pt: "Código no GitHub", en: "Code on GitHub" }, context: "Claude-Skills" }]}
-              visual={<ShotSlot flow={{ pt: "Auditoria · Testes · Docs · Pré-deploy", en: "Audit · Tests · Docs · Pre-deploy" }} />}
+              visual={<Cover art="claude-skills" alt="Ilustração: auditoria, testes, documentação, checagem e deploy em sequência" />}
             />
           </div>
         </div>

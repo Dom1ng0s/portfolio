@@ -57,6 +57,10 @@ export default function Page() {
       <div className="container"><CaseSummary contribution={{ pt: 'Django e React na equipe; auditoria de acessibilidade.', en: 'Django and React on the team; accessibility audit.' }} evidence={{ pt: '30 rotas auditadas e 109 testes automatizados.', en: '30 routes audited and 109 automated tests.' }} status={{ pt: 'MVP em desenvolvimento; versão de testes no ar.', en: 'MVP in development; test build live.' }} /></div>
       <div className="container case-layout">
         <div className="case-main">
+          <figure className="case-cover" style={{ background: "#011c38" }}>
+            <img src="/assets/img/capas/rastria.webp" alt="" width="1346" height="802" />
+            <figcaption className="sr-only"><span lang="pt">Fichas de saúde e treino reunidas num prontuário protegido</span><span lang="en">Health and training records brought together in one protected file</span></figcaption>
+          </figure>
           <section>
             <h2><span lang="pt">Problema</span><span lang="en">Problem</span></h2>
             <p lang="pt">Na Polícia Militar de Alagoas, os dados de saúde e desempenho físico de cada policial ficam espalhados em registros separados. O RastrIA junta esses prontuários numa plataforma única, pensada para uso institucional (B2B/B2G): não existe cadastro público, e as contas são criadas pela própria instituição.</p>
