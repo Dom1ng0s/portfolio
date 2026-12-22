@@ -16,8 +16,8 @@ export type Theme = "light" | "dark";
    estado que quem não enxerga a tela recebe. */
 export const LABELS = {
   lang: {
-    pt: { text: "EN", label: "EN — switch to English" },
-    en: { text: "PT", label: "PT — mudar para português" },
+    pt: { text: "EN", label: "EN: switch to English" },
+    en: { text: "PT", label: "PT: mudar para português" },
   },
   theme: {
     pt: {

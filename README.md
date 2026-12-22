@@ -10,10 +10,10 @@ Site pessoal de Fullstack Developer, com estudos de caso dos meus projetos. Em p
 |---|---|
 | `/` | Apresentação, projetos, sobre (experiência e stack) e contato |
 | `/projetos/rastria/` | RastrIA: saúde e desempenho físico para instituições (Django + React, em desenvolvimento) |
-| `/projetos/sistema-gado/` | Sistema-Gado: gestão de rebanho e fluxo de caixa (Flask + PostgreSQL) |
-| `/projetos/gado-scraper/` | Gado-Scraper: coleta diária de cotações via GitHub Actions |
 | `/projetos/vitrineic/` | VitrineIC: plataforma que liga projetos e estudantes do IC a quem precisa de software (React + Fastify + PostgreSQL) |
 | `/projetos/radar-de-vagas/` | Radar de Vagas: cinco agentes que varrem ATSs e editais e entregam no WhatsApp |
+| `/projetos/sistema-gado/` | Sistema-Gado: gestão de rebanho e fluxo de caixa (Flask + PostgreSQL) |
+| `/projetos/gado-scraper/` | Gado-Scraper: coleta diária de cotações via GitHub Actions |
 | `/404.html` | Página de erro, servida pelo GitHub Pages em qualquer endereço inexistente |
 | `/ui/` | Página de trabalho: as bibliotecas de interface instaladas, cada uma com um componente rodando. Fora do menu e com `noindex` |
 

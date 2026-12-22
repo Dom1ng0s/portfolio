@@ -1,85 +1,80 @@
 import Link from "next/link";
 import { PageMeta } from "@/components/page-meta";
 import { PortfolioStory } from "@/components/portfolio-story";
+import { ProjectCard, ShotSlot, T } from "@/components/project-card";
 
 const META = {
   pt: {
     title: "Davi Oliveira · Fullstack Developer",
-    desc: "Davi Domingos de Oliveira, desenvolvedor fullstack e estudante de Ciência da Computação na UFAL. Projetos em Django, React, Flask e SQL.",
-    ogdesc: "Sistemas web de ponta a ponta, do banco de dados à interface.",
+    desc: "Desenvolvedor fullstack, estudante de Computação na UFAL e desenvolvedor web no GEDO. Automação e IA como diferencial. Disponível para estágio.",
+    ogdesc: "Sistemas web de ponta a ponta para problemas reais. Disponível para estágio em TI.",
   },
   en: {
     title: "Davi Oliveira · Fullstack Developer",
-    desc: "Davi Domingos de Oliveira, fullstack developer and Computer Science student at UFAL, Brazil. Projects in Django, React, Flask and SQL.",
-    ogdesc: "Web systems end to end, from the database to the interface.",
+    desc: "Fullstack developer, Computer Science student at UFAL, Brazil, and web developer at GEDO. Automation and AI as an edge. Open to internships.",
+    ogdesc: "End-to-end web systems for real problems. Open to IT internships.",
   },
+};
+
+const PERSON = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Davi Domingos de Oliveira",
+  url: "https://davioliveira.is-a.dev/",
+  image: "https://davioliveira.is-a.dev/assets/img/profile.jpg",
+  jobTitle: "Desenvolvedor web",
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade Federal de Alagoas" },
+  address: { "@type": "PostalAddress", addressLocality: "Maceió", addressRegion: "AL", addressCountry: "BR" },
+  knowsLanguage: ["pt-BR", "en", "es"],
+  sameAs: ["https://www.linkedin.com/in/davidomingosdeoliveira/", "https://github.com/Dom1ng0s"],
 };
 
 export default function Home() {
   return (
     <>
       <PageMeta pt={META.pt} en={META.en} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON) }} />
 
       {/* Hero */}
       <section className="hero" id="top">
         <div className="container">
           <div className="hero-intro">
-            {/* Primeira pergunta de quem recruta: está disponível? Fica acima
-               do nome para ser respondida antes da primeira rolagem. */}
+            {/* Primeira pergunta de quem recruta: está disponível? */}
             <p className="availability">
-              <span lang="pt">Disponível para estágio</span>
-              <span lang="en">Available for an internship</span>
+              <T pt="Estágio: remoto 30h ou presencial em Maceió" en="Internship: 30h remote or on-site in Maceió" />
             </p>
             <h1>Davi Domingos de Oliveira</h1>
             <p className="role">Fullstack Developer</p>
             <p className="lede">
-              <span lang="pt">
-                Construo sistemas web de ponta a ponta, do banco de dados à
-                interface, para problemas que vi de perto.
-              </span>
-              <span lang="en">
-                I build web systems end to end, from the database to the
-                interface, for problems I’ve seen up close.
-              </span>
+              <T
+                pt="Construo sistemas web de ponta a ponta para problemas reais, com automação e IA como diferencial."
+                en="I build end-to-end web systems for real problems, with automation and AI as my edge."
+              />
             </p>
             <p className="meta">
-              <span lang="pt">
-                Ciência da Computação na UFAL · Maceió, AL · Remoto ou
-                presencial
-              </span>
-              <span lang="en">
-                Computer Science at UFAL · Maceió, Brazil · Remote or on-site
-              </span>
+              <T
+                pt="Ciência da Computação na UFAL, 5º semestre de 8 · Desenvolvedor web no GEDO, laboratório da UFAL"
+                en="Computer Science at UFAL, semester 5 of 8 · Web developer at GEDO, a UFAL research lab"
+              />
             </p>
-            <div className="actions">
-              <a
-                className="btn btn-primary"
-                href="/assets/davi-oliveira-curriculo.pdf"
-                target="_blank"
-                rel="noopener"
-              >
-                <span lang="pt">Currículo (PDF)</span>
-                <span lang="en">Résumé (PDF)</span>
+            <div className="actions hero-actions">
+              <a className="btn btn-primary" href="mailto:odomingosdavi@gmail.com">
+                <T pt="Enviar e-mail" en="Email me" />
               </a>
-              {/* Quem não quer o PDF quer ver o que foi construído: a segunda
-                 rota sai do hero em vez de depender da rolagem. */}
-              <Link className="btn" href="/#projetos">
-                <span lang="pt">Ver projetos</span>
-                <span lang="en">See projects</span>
-                <span aria-hidden="true">↓</span>
-              </Link>
-            </div>
-            <div className="minor-links">
-              <a
-                href="https://www.linkedin.com/in/davidomingosdeoliveira/"
-                rel="noopener"
-              >
+              <a className="btn" href="https://www.linkedin.com/in/davidomingosdeoliveira/" rel="noopener">
                 LinkedIn
               </a>
-              <a href="https://github.com/Dom1ng0s" rel="noopener">
-                github.com/Dom1ng0s
+              <a className="btn" href="https://github.com/Dom1ng0s" rel="noopener">
+                GitHub
               </a>
-              <a href="mailto:odomingosdavi@gmail.com">odomingosdavi@gmail.com</a>
+              <a className="btn" href="/assets/davi-oliveira-curriculo.pdf" target="_blank" rel="noopener">
+                <T pt="Currículo (PDF)" en="Résumé (PDF)" />
+              </a>
+            </div>
+            <div className="minor-links">
+              <Link href="/#projetos">
+                <T pt="Ver projetos ↓" en="See projects ↓" />
+              </Link>
             </div>
           </div>
           <PortfolioStory />
@@ -103,311 +98,162 @@ export default function Home() {
             </h2>
           </div>
 
-          <article className="featured">
-            <div className="featured-body">
-              <p className="kind">
-                <span lang="pt">
-                  <b className="kind-tag">Fullstack</b> · Destaque · Em equipe ·
-                  Em desenvolvimento
-                </span>
-                <span lang="en">
-                  <b className="kind-tag">Fullstack</b> · Featured · Team ·
-                  In development
-                </span>
-              </p>
-              <h3>RastrIA</h3>
-              <p>
-                <span lang="pt">
-                  Prontuários e indicadores físicos da PMAL estavam separados.
-                  No RastrIA, trabalho no Django e no React para reuni-los numa
-                  plataforma institucional. O MVP está em desenvolvimento e
-                  uma versão de testes está no ar.
-                </span>
-                <span lang="en">
-                  PMAL health records and fitness indicators were scattered.
-                  On RastrIA, I work on Django and React to bring them into one
-                  institutional platform. The MVP is in development and a test
-                  build is live.
-                </span>
-              </p>
-              <ul className="tags" aria-label="Stack">
-                <li>Django</li>
-                <li>Django REST Framework</li>
-                <li>React</li>
-                <li>Vite</li>
-                <li>Tailwind</li>
-              </ul>
-              <div className="card-links">
-                <Link href="/projetos/rastria/">
-                  <span lang="pt">Estudo de caso</span>
-                  <span lang="en">Case study</span>
-                  <span className="sr-only">: RastrIA</span> →
-                </Link>
-                <a href="https://rastria.up.railway.app/" rel="noopener">
-                  Demo<span className="sr-only">: RastrIA</span>
-                </a>
-                <a href="https://github.com/Dom1ng0s/RastrIA" rel="noopener">
-                  <span lang="pt">Código</span>
-                  <span lang="en">Code</span>
-                  <span className="sr-only">: RastrIA</span>
-                </a>
-              </div>
-            </div>
-            <div className="featured-visual" aria-hidden="true">
-              <div className="rastria-logo">
-                <svg width="56" height="34" viewBox="0 16 40 24">
-                  <circle cx="8" cy="30" r="5" fill="#14B892" />
-                  <path
-                    d="M8 30 C14 30 15 20 20 20 C24 20 25 34 29 34 C32 34 32 26 36 26"
-                    fill="none"
-                    stroke="#fff"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <circle cx="36" cy="26" r="3.5" fill="#FF6B4A" />
-                </svg>
-                <span>Rastria</span>
-              </div>
-              <img className="featured-screen" src="/assets/img/rastria/landing-700.webp" alt="" width={700} height={397} loading="lazy" />
-              <div className="big">Django + React</div>
-              <p>
-                <span lang="pt">Edital Centelha · PMAL</span>
-                <span lang="en">Centelha program · PMAL</span>
-              </p>
-            </div>
-          </article>
+          <ProjectCard
+            variant="featured"
+            title={{ pt: "RastrIA", en: "RastrIA" }}
+            tag={{ pt: "Produto institucional", en: "Institutional product" }}
+            kind={{ pt: "Em equipe · Em desenvolvimento", en: "Team · In development" }}
+            problem={{
+              pt: "Os dados de saúde e desempenho físico dos policiais da PMAL ficam espalhados em registros separados, sem uma visão única para a instituição.",
+              en: "Health and fitness data for Alagoas Military Police officers is scattered across separate records, with no single view for the institution.",
+            }}
+            built={{
+              pt: "Em equipe, uma plataforma institucional com API em Django REST e interface em React, com acesso separado por papel: o comando não vê dado clínico individual. Trabalho nas duas pontas.",
+              en: "As a team, an institutional platform with a Django REST API and a React interface, with role-based access: command staff never see individual clinical data. I work on both ends.",
+            }}
+            result={{
+              pt: "Auditoria de acessibilidade em 30 rotas gerou 18 correções, e a verificação virou teste automático para evitar regressão. O MVP está em desenvolvimento, com versão de testes no ar.",
+              en: "An accessibility audit of 30 routes produced 18 fixes, and the checks became automated tests to prevent regressions. The MVP is in development, with a test build online.",
+            }}
+            stack={["Django", "Django REST Framework", "React", "Tailwind"]}
+            links={[
+              { href: "/projetos/rastria/", label: { pt: "Estudo de caso", en: "Case study" }, context: "RastrIA" },
+              { href: "https://rastria.up.railway.app/", label: { pt: "Demo", en: "Demo" }, context: "RastrIA" },
+              { href: "https://github.com/Dom1ng0s/RastrIA", label: { pt: "Código no GitHub", en: "Code on GitHub" }, context: "RastrIA" },
+            ]}
+            visual={<img className="card-img" src="/assets/img/rastria/landing-700.webp" srcSet="/assets/img/rastria/landing-700.webp 700w, /assets/img/rastria/landing.webp 1400w" sizes="(min-width: 860px) 560px, calc(100vw - 32px)" alt="Página inicial do RastrIA" width={1400} height={793} loading="lazy" />}
+          />
+
+          <ProjectCard
+            variant="wide"
+            title={{ pt: "VitrineIC", en: "VitrineIC" }}
+            tag={{ pt: "Plataforma web", en: "Web platform" }}
+            kind={{ pt: "Em equipe · Instituto de Computação", en: "Team · Institute of Computing" }}
+            problem={{
+              pt: "Quem precisa de software não tinha onde encontrar os estudantes e projetos do Instituto de Computação, e o contato dependia de quem conhecia quem.",
+              en: "People who needed software had nowhere to find the Institute of Computing’s students and projects, so contact depended on who knew whom.",
+            }}
+            built={{
+              pt: "Em equipe de três, um catálogo público e um fluxo de demandas em React, Fastify e PostgreSQL. Cuidei do banco de dados e da condução técnica.",
+              en: "In a team of three, a public catalog and a request flow in React, Fastify and PostgreSQL. I owned the database and the technical lead.",
+            }}
+            result={{
+              pt: "Migrei JSON guardado em texto para 39 tabelas normalizadas (3FN). O contato só é liberado pela API depois que os dois lados aceitam.",
+              en: "I migrated JSON stored as text into 39 normalized tables (3NF). The API releases contact details only after both sides accept.",
+            }}
+            stack={["React", "TypeScript", "Fastify", "PostgreSQL", "Vitest"]}
+            links={[
+              { href: "/projetos/vitrineic/", label: { pt: "Estudo de caso", en: "Case study" }, context: "VitrineIC" },
+              { href: "https://github.com/Dom1ng0s/VitrineIC", label: { pt: "Código no GitHub", en: "Code on GitHub" }, context: "VitrineIC" },
+            ]}
+            visual={<img className="card-img" src="/assets/img/vitrineic/catalogo-700.webp" srcSet="/assets/img/vitrineic/catalogo-700.webp 700w, /assets/img/vitrineic/catalogo.webp 1400w" sizes="(min-width: 860px) 560px, calc(100vw - 32px)" alt="Catálogo público de projetos do VitrineIC" width={1400} height={875} loading="lazy" />}
+          />
 
           <div className="grid">
-            <article className="card">
-              <img
-                className="card-img"
-                src="/assets/img/sistema-gado/rebanho.webp"
-                srcSet="/assets/img/sistema-gado/rebanho-700.webp 700w, /assets/img/sistema-gado/rebanho.webp 1400w"
-                sizes="(min-width: 1140px) 498px, (min-width: 720px) 46vw, calc(100vw - 32px)"
-                alt="Tela de gestão do rebanho do Sistema-Gado, com o total de animais, o ganho de peso médio e o alerta dos animais que engordam pouco"
-                width={1400}
-                height={900}
-                loading="lazy"
-              />
-              <div className="card-body">
-                <p className="kind">
-                  <span lang="pt">
-                    <b className="kind-tag">Fullstack</b> · Individual · Da
-                    fazenda da família
-                  </span>
-                  <span lang="en">
-                    <b className="kind-tag">Fullstack</b> · Solo · From my
-                    family’s farm
-                  </span>
-                </p>
-                <h3>Sistema-Gado</h3>
-                <p>
-                  <span lang="pt">
-                    Na fazenda da família, rebanho e caixa ficavam em planilhas
-                    separadas. Construí sozinho um sistema em Flask e PostgreSQL
-                    que calcula o ganho de peso e reúne as finanças. Foi usado
-                    na fazenda e hoje roda localmente.
-                  </span>
-                  <span lang="en">
-                    On my family’s farm, herd records and cash flow lived in
-                    separate spreadsheets. I built a Flask and PostgreSQL
-                    system that calculates weight gain and brings finances
-                    together. It was used on the farm and now runs locally.
-                  </span>
-                </p>
-                <ul className="tags" aria-label="Stack">
-                  <li>Flask</li>
-                  <li>PostgreSQL</li>
-                  <li>Redis</li>
-                  <li>Playwright</li>
-                </ul>
-                <div className="card-links">
-                  <Link href="/projetos/sistema-gado/">
-                    <span lang="pt">Estudo de caso</span>
-                    <span lang="en">Case study</span>
-                    <span className="sr-only">: Sistema-Gado</span> →
-                  </Link>
-                  <a
-                    href="https://github.com/Dom1ng0s/sistema_gado"
-                    rel="noopener"
-                  >
-                    <span lang="pt">Código</span>
-                    <span lang="en">Code</span>
-                    <span className="sr-only">: Sistema-Gado</span>
-                  </a>
+            <ProjectCard
+              title={{ pt: "Radar de Vagas", en: "Job Radar" }}
+              tag={{ pt: "Automação com IA", en: "AI automation" }}
+              kind={{ pt: "Individual · Cinco agentes", en: "Solo · Five agents" }}
+              problem={{
+                pt: "Encontrar estágio compatível exigia ler cada vaga até o fim atrás do requisito que me eliminava.",
+                en: "Finding a matching internship meant reading every posting to the end, hunting for the requirement that ruled me out.",
+              }}
+              built={{
+                pt: "Agentes que varrem sites de vagas e editais, aplicam o mesmo critério e só me chamam no WhatsApp quando há algo a fazer.",
+                en: "Agents that scan job sites and public calls, apply the same rules and message me on WhatsApp only when there is something to do.",
+              }}
+              result={{
+                pt: "Aprendi que o gargalo era enviar a candidatura, não achar a vaga, e criei um agente que monta o kit de envio.",
+                en: "I learned the bottleneck was sending applications, not finding them, so I added an agent that assembles the application kit.",
+              }}
+              stack={["Python", "OpenBot", "MCP", "JSON Schema"]}
+              links={[{ href: "/projetos/radar-de-vagas/", label: { pt: "Estudo de caso", en: "Case study" }, context: "Radar de Vagas" }]}
+              note={{ pt: "Código ainda não publicado", en: "Code not published yet" }}
+              visual={
+                <div className="radar-visual" aria-hidden="true">
+                  <div className="sources">{["Gupy", "Inhire", "Sólides", "Greenhouse", "Lever", "Workable", "UFAL · FAPEAL"].map((source) => <span key={source}>{source}</span>)}</div>
+                  <div className="flow"><span><T pt="Fontes" en="Sources" /></span><b>→</b><span><T pt="Crivo" en="Screening" /></span><b>→</b><span>WhatsApp</span></div>
                 </div>
-              </div>
-            </article>
+              }
+            />
 
-            <article className="card">
-              <img
-                className="card-img"
-                src="/assets/img/gado-scraper/workflow.webp"
-                srcSet="/assets/img/gado-scraper/workflow-700.webp 700w, /assets/img/gado-scraper/workflow.webp 1400w"
-                sizes="(min-width: 1140px) 498px, (min-width: 720px) 46vw, calc(100vw - 32px)"
-                alt="Execução do workflow do Gado-Scraper no GitHub Actions"
-                width={1400}
-                height={764}
-                loading="lazy"
-              />
-              <div className="card-body">
-                <p className="kind">
-                  <span lang="pt">
-                    <b className="kind-tag">Dados e automação</b> · Individual ·
-                    Rodando diariamente
-                  </span>
-                  <span lang="en">
-                    <b className="kind-tag">Data &amp; automation</b> · Solo ·
-                    Runs daily
-                  </span>
-                </p>
-                <h3>Gado-Scraper</h3>
-                <p>
-                  <span lang="pt">
-                    Cotações de 33 praças precisavam chegar ao Sistema-Gado
-                    diariamente. Criei um pipeline em GitHub Actions que coleta
-                    os preços e guarda cada resultado em commits. Roda sozinho
-                    há mais de seis meses e abastece o sistema da fazenda.
-                  </span>
-                  <span lang="en">
-                    Prices from 33 markets needed to reach Sistema-Gado each
-                    day. I built a GitHub Actions pipeline that collects the
-                    prices and stores each result in commits. It has run on
-                    its own for over six months and feeds the farm system.
-                  </span>
-                </p>
-                <ul className="tags" aria-label="Stack">
-                  <li>Python</li>
-                  <li>pandas</li>
-                  <li>BeautifulSoup</li>
-                  <li>GitHub Actions</li>
-                </ul>
-                <div className="card-links">
-                  <Link href="/projetos/gado-scraper/">
-                    <span lang="pt">Estudo de caso</span>
-                    <span lang="en">Case study</span>
-                    <span className="sr-only">: Gado-Scraper</span> →
-                  </Link>
-                  <a
-                    href="https://github.com/Dom1ng0s/Gado-Scraper"
-                    rel="noopener"
-                  >
-                    <span lang="pt">Código</span>
-                    <span lang="en">Code</span>
-                    <span className="sr-only">: Gado-Scraper</span>
-                  </a>
+            <ProjectCard
+              title={{ pt: "Agro e Dados", en: "Agriculture and data" }}
+              tag={{ pt: "Banco de dados e coleta", en: "Database and data collection" }}
+              kind={{ pt: "Individual · Sistema-Gado e Gado-Scraper", en: "Solo · Sistema-Gado and Gado-Scraper" }}
+              problem={{
+                pt: "Planilhas não calculavam o ganho de peso de cada animal, e o preço do boi não tinha fonte oficial que um programa pudesse consultar.",
+                en: "Spreadsheets did not calculate each animal’s weight gain, and cattle prices had no official source a program could query.",
+              }}
+              built={{
+                pt: "Um sistema em Flask e PostgreSQL para rebanho e caixa, e um coletor em Python que busca cotações de 33 praças pelo GitHub Actions.",
+                en: "A Flask and PostgreSQL system for herd and cash flow, and a Python collector that fetches prices from 33 markets through GitHub Actions.",
+              }}
+              result={{
+                pt: "Testei e rejeitei uma sugestão de IA que não performava e calculei o ganho de peso numa view SQL. O coletor somou 171 coletas em 181 dias (até 26/06/2026).",
+                en: "I tested and rejected an AI suggestion that did not perform, then computed weight gain in a SQL view. The collector logged 171 snapshots in 181 days (up to 26 Jun 2026).",
+              }}
+              stack={["Flask", "PostgreSQL", "Python", "pandas", "GitHub Actions"]}
+              links={[
+                { href: "/projetos/sistema-gado/", label: { pt: "Caso: sistema", en: "Case: system" }, context: "Sistema-Gado" },
+                { href: "/projetos/gado-scraper/", label: { pt: "Caso: coletor", en: "Case: collector" }, context: "Gado-Scraper" },
+                { href: "https://github.com/Dom1ng0s/sistema_gado", label: { pt: "Código: sistema", en: "Code: system" }, context: "Sistema-Gado" },
+                { href: "https://github.com/Dom1ng0s/Gado-Scraper", label: { pt: "Código: coletor", en: "Code: collector" }, context: "Gado-Scraper" },
+              ]}
+              visual={
+                <div className="shot-pair">
+                  <img className="card-img" src="/assets/img/sistema-gado/rebanho-700.webp" alt="Tela de rebanho do Sistema-Gado, com ganho de peso médio e alertas" width={700} height={450} loading="lazy" />
+                  <img className="card-img" src="/assets/img/gado-scraper/workflow-700.webp" alt="Execução do workflow do Gado-Scraper no GitHub Actions" width={700} height={382} loading="lazy" />
                 </div>
-              </div>
-            </article>
+              }
+            />
+          </div>
 
-            <article className="card">
-              <img
-                className="card-img"
-                src="/assets/img/vitrineic/catalogo.webp"
-                srcSet="/assets/img/vitrineic/catalogo-700.webp 700w, /assets/img/vitrineic/catalogo.webp 1400w"
-                sizes="(min-width: 1140px) 498px, (min-width: 720px) 46vw, calc(100vw - 32px)"
-                alt="Catálogo público de projetos do VitrineIC"
-                width={1400}
-                height={875}
-                loading="lazy"
-              />
-              <div className="card-body">
-                <p className="kind">
-                  <span lang="pt">
-                    <b className="kind-tag">Banco de dados e API</b> · Em equipe ·
-                    Instituto de Computação
-                  </span>
-                  <span lang="en">
-                    <b className="kind-tag">Database &amp; API</b> · Team ·
-                    Institute of Computing
-                  </span>
-                </p>
-                <h3>VitrineIC</h3>
-                <p>
-                  <span lang="pt">
-                    Projetos e estudantes do Instituto de Computação precisavam
-                    chegar a quem busca software. Conduzi a parte técnica e
-                    migrei o banco de JSON em texto para 39 tabelas em 3FN no
-                    PostgreSQL. O fluxo de curadoria já está implementado.
-                  </span>
-                  <span lang="en">
-                    Institute of Computing projects and students needed a way to
-                    reach people seeking software. I led the technical work and
-                    migrated the database from JSON in text to 39 tables in
-                    PostgreSQL 3NF. The curation flow is implemented.
-                  </span>
-                </p>
-                <ul className="tags" aria-label="Stack">
-                  <li>React</li>
-                  <li>TypeScript</li>
-                  <li>Fastify</li>
-                  <li>PostgreSQL</li>
-                  <li>Vitest</li>
-                </ul>
-                <div className="card-links">
-                  <Link href="/projetos/vitrineic/">
-                    <span lang="pt">Estudo de caso</span>
-                    <span lang="en">Case study</span>
-                    <span className="sr-only">: VitrineIC</span> →
-                  </Link>
-                  <a
-                    href="https://github.com/Dom1ng0s/VitrineIC"
-                    rel="noopener"
-                  >
-                    <span lang="pt">Código</span>
-                    <span lang="en">Code</span>
-                    <span className="sr-only">: VitrineIC</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-            <article className="card">
-              <div className="radar-visual" role="img" aria-label="Fontes de vagas passam pelo crivo compartilhado antes de chegar ao WhatsApp"><div className="sources"><span>Gupy</span><span>Inhire</span><span>Sólides</span><span>Greenhouse</span><span>Lever</span><span>Workable</span><span>UFAL · FAPEAL</span></div><div className="flow"><span>Fontes</span><b>→</b><span>Crivo</span><b>→</b><span>WhatsApp</span></div><div className="result">37 oportunidades entregues · 0 candidaturas registradas em 16/11/2026</div></div>
-              <div className="card-body">
-                <p className="kind">
-                  <span lang="pt">
-                    <b className="kind-tag">Automação com IA</b> · Individual ·
-                    Cinco agentes, rodando toda semana
-                  </span>
-                  <span lang="en">
-                    <b className="kind-tag">AI automation</b> · Solo · Five
-                    agents, running every week
-                  </span>
-                </p>
-                <h3>Radar de Vagas</h3>
-                <p>
-                  <span lang="pt">
-                    Cinco agentes varrem sites de vagas e editais para que eu não
-                    perca prazos de estágio. Escrevi um crivo compartilhado que
-                    descarta requisitos incompatíveis e só envia ações ao
-                    WhatsApp. As primeiras 37 oportunidades expuseram o novo
-                    gargalo: nenhuma candidatura registrada.
-                  </span>
-                  <span lang="en">
-                    Five agents scan job sites and public calls so I do not miss
-                    internship deadlines. I wrote shared screening rules that
-                    reject incompatible requirements and send actionable items
-                    to WhatsApp. The first 37 opportunities exposed a new
-                    bottleneck: no applications recorded.
-                  </span>
-                </p>
-                <ul className="tags" aria-label="Stack">
-                  <li>Python</li>
-                  <li>OpenBot</li>
-                  <li>MCP</li>
-                  <li>JSON Schema</li>
-                  <li>WhatsApp</li>
-                </ul>
-                <div className="card-links">
-                  <Link href="/projetos/radar-de-vagas/">
-                    <span lang="pt">Estudo de caso</span>
-                    <span lang="en">Case study</span>
-                    <span className="sr-only">: Radar de Vagas</span> →
-                  </Link>
-                </div>
-              </div>
-            </article>
+          <h3 className="grid-title"><T pt="Também com IA" en="Also with AI" /></h3>
+          <div className="grid grid-compact">
+            <ProjectCard
+              variant="compact"
+              title={{ pt: "Polymorph", en: "Polymorph" }}
+              tag={{ pt: "Automação com IA", en: "AI automation" }}
+              kind={{ pt: "Individual · Ferramenta de terminal", en: "Solo · Command-line tool" }}
+              problem={{
+                pt: "Adaptar o currículo à mão para cada vaga é lento e repetitivo.",
+                en: "Tailoring a résumé by hand for every job posting is slow and repetitive.",
+              }}
+              built={{
+                pt: "Programa de terminal que usa o Gemini para gerar um PDF adaptado à vaga, a partir do currículo em JSON.",
+                en: "A terminal program that uses Gemini to turn a JSON résumé into a PDF tailored to the posting.",
+              }}
+              result={{
+                pt: "O prompt proíbe inventar informações. Cache e backoff tratam o limite de requisições.",
+                en: "The prompt forbids making things up. Caching and backoff handle the rate limit.",
+              }}
+              stack={["Python", "Gemini API"]}
+              links={[{ href: "https://github.com/Dom1ng0s/polymorph", label: { pt: "Código no GitHub", en: "Code on GitHub" }, context: "Polymorph" }]}
+              visual={<ShotSlot flow={{ pt: "Currículo + vaga → PDF adaptado", en: "Résumé + job posting → tailored PDF" }} />}
+            />
+
+            <ProjectCard
+              variant="compact"
+              title={{ pt: "Claude-Skills", en: "Claude-Skills" }}
+              tag={{ pt: "IA na engenharia", en: "AI in engineering" }}
+              kind={{ pt: "Individual · Claude Code", en: "Solo · Claude Code" }}
+              problem={{
+                pt: "Pedir revisão de código num chat dá respostas soltas, sem um processo que se repita.",
+                en: "Asking a chat to review code gives loose answers, with no process you can repeat.",
+              }}
+              built={{
+                pt: "Skills para o Claude Code que rodam auditoria, testes, documentação e checagem pré-deploy no terminal.",
+                en: "Claude Code skills that run audits, tests, documentation and pre-deploy checks in the terminal.",
+              }}
+              result={{
+                pt: "IA usada como ferramenta, com processo definido e verificação.",
+                en: "AI used as a tool, with a defined process and verification.",
+              }}
+              stack={["Claude Code", "Python"]}
+              links={[{ href: "https://github.com/Dom1ng0s/Claude-Skills", label: { pt: "Código no GitHub", en: "Code on GitHub" }, context: "Claude-Skills" }]}
+              visual={<ShotSlot flow={{ pt: "Auditoria · Testes · Docs · Pré-deploy", en: "Audit · Tests · Docs · Pre-deploy" }} />}
+            />
           </div>
         </div>
       </section>
@@ -438,28 +284,28 @@ export default function Home() {
               <span lang="en">About me</span>
             </h2>
             <p lang="pt">
-              Uso a computação para resolver problemas que encontro por perto: a
-              gestão da fazenda da família, a adaptação de um currículo para
-              cada vaga, a busca por estágio. Estou no 4º período de Ciência da
-              Computação na UFAL, com formatura prevista para o segundo semestre de 2028. Em 2026
-              trabalhei no Laboratório TOCA (Tecnologias em Computação
-              Acessível), no Loodus, um app que ensina Libras a crianças surdas
-              e ouvintes por meio de jogos, onde desenvolvi minigames em Unity e
-              C#. Desde setembro estou no GEDO, num sistema em Django de apoio à
-              decisão para avaliação de projetos inovadores. Meus interesses são
-              desenvolvimento web, ciência de dados e machine learning.
+              Estudo Ciência da Computação na UFAL, no 5º semestre de 8, com
+              formatura prevista em dezembro de 2028. Sou desenvolvedor web no
+              GEDO, laboratório da UFAL, no InovaSelect, um sistema em Django.
+              Antes, no Laboratório TOCA, desenvolvi minigames em Unity e C#
+              para o Loodus, um app que ensina Libras a crianças.
+            </p>
+            <p lang="pt">
+              Meu foco é desenvolvimento web, automação e IA aplicada, com
+              interesse em dados. Uso Claude Code e Codex como ferramentas de
+              engenharia.
             </p>
             <p lang="en">
-              I use computing to solve problems close to me: managing my
-              family’s farm, tailoring a résumé to each job, looking for an
-              internship. I’m in the 4th semester of Computer Science at UFAL,
-              graduating in the second half of 2028. In 2026 I worked at the TOCA Lab (Accessible
-              Computing Technologies) on Loodus, a game-based app that teaches
-              Brazilian Sign Language to deaf and hearing children, where I
-              built minigames in Unity and C#. Since September I’ve been at
-              GEDO, on a Django decision support system for evaluating
-              innovation projects. I’m interested in web development, data
-              science and machine learning.
+              I study Computer Science at UFAL, in semester 5 of 8, and expect
+              to graduate in December 2028. I’m a web developer at GEDO, a UFAL
+              research lab, working on InovaSelect, a Django system. Before
+              that, at the TOCA Lab, I built minigames in Unity and C# for
+              Loodus, an app that teaches Brazilian Sign Language to children.
+            </p>
+            <p lang="en">
+              I focus on web development, automation and applied AI, with an
+              interest in data. I use Claude Code and Codex as engineering
+              tools.
             </p>
 
             <div className="facts">
@@ -471,16 +317,16 @@ export default function Home() {
                 <ol className="timeline">
                   <li className="is-current">
                     <div className="tl-when">
-                      <span lang="pt">set. 2026 – atual</span>
-                      <span lang="en">Sep 2026 – present</span>
+                      <span lang="pt">set. 2026 até hoje</span>
+                      <span lang="en">Sep 2026 to now</span>
                     </div>
                     <div className="tl-what">
                       <h4>
                         <span lang="pt">
-                          Desenvolvimento web · InovaSelect, GEDO (UFAL)
+                          Desenvolvedor web · InovaSelect, GEDO (UFAL)
                         </span>
                         <span lang="en">
-                          Web development · InovaSelect, GEDO (UFAL)
+                          Web developer · InovaSelect, GEDO (UFAL)
                         </span>
                       </h4>
                       <p>
@@ -497,8 +343,8 @@ export default function Home() {
                   </li>
                   <li>
                     <div className="tl-when">
-                      <span lang="pt">fev. – out. 2026</span>
-                      <span lang="en">Feb – Oct 2026</span>
+                      <span lang="pt">fev. a out. 2026</span>
+                      <span lang="en">Feb to Oct 2026</span>
                     </div>
                     <div className="tl-what">
                       <h4>
@@ -541,10 +387,10 @@ export default function Home() {
                       </h4>
                       <p>
                         <span lang="pt">
-                          4º período, com formatura prevista para o segundo semestre de 2028.
+                          5º semestre de 8, com formatura prevista em dezembro de 2028.
                         </span>
                         <span lang="en">
-                          4th semester, graduating in the second half of 2028.
+                          Semester 5 of 8, expected graduation in December 2028.
                         </span>
                       </p>
                     </div>
@@ -648,10 +494,13 @@ export default function Home() {
                 </div>
                 <div className="stack-group">
                   <strong>
-                    <span lang="pt">Ferramentas</span>
-                    <span lang="en">Tools</span>
+                    <span lang="pt">Automação, IA e ferramentas</span>
+                    <span lang="en">Automation, AI and tools</span>
                   </strong>
                   <ul className="tags">
+                    <li>Claude Code</li>
+                    <li>Codex</li>
+                    <li>Gemini API</li>
                     <li>Linux</li>
                     <li>Git</li>
                   </ul>
@@ -683,17 +532,17 @@ export default function Home() {
             <span lang="en">Contact</span>
           </p>
           <h2>
-            <span lang="pt">Procuro estágio em desenvolvimento.</span>
-            <span lang="en">I’m looking for a development internship.</span>
+            <span lang="pt">Procuro estágio em TI.</span>
+            <span lang="en">I’m looking for an IT internship.</span>
           </h2>
           <p>
             <span lang="pt">
-              Remoto ou presencial em Maceió. O jeito mais rápido de falar
-              comigo é pelo LinkedIn ou por email.
+              Remoto, 30h semanais, ou presencial em Maceió. Fale comigo pelo
+              LinkedIn ou por e-mail.
             </span>
             <span lang="en">
-              Remote or on-site in Maceió, Brazil. The fastest way to reach me
-              is LinkedIn or email.
+              Remote, 30 hours a week, or on-site in Maceió, Brazil. Reach me on
+              LinkedIn or by email.
             </span>
           </p>
           <div className="actions">

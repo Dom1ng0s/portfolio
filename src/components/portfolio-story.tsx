@@ -10,13 +10,6 @@ function Copy({ pt, en }: Translated) {
 
 export const STORY_PROJECTS = [
   {
-    name: "Sistema Gado",
-    source: { pt: "Pesagem no campo", en: "Field weighing" },
-    process: { pt: "Histórico organizado", en: "Organized history" },
-    result: { pt: "Evolução do rebanho", en: "Herd progress" },
-    short: "SG",
-  },
-  {
     name: "RastrIA",
     source: { pt: "Dados de saúde", en: "Health records" },
     process: { pt: "Indicadores reunidos", en: "Unified indicators" },
@@ -30,6 +23,13 @@ export const STORY_PROJECTS = [
     result: { pt: "Projetos encontrados", en: "Discoverable projects" },
     short: "VI",
   },
+  {
+    name: "Sistema Gado",
+    source: { pt: "Pesagem no campo", en: "Field weighing" },
+    process: { pt: "Histórico organizado", en: "Organized history" },
+    result: { pt: "Evolução do rebanho", en: "Herd progress" },
+    short: "SG",
+  },
 ];
 
 export function PortfolioStory() {
@@ -37,7 +37,7 @@ export function PortfolioStory() {
   const project = STORY_PROJECTS[active];
 
   return (
-    <div className="portfolio-story" aria-label="Do problema à solução">
+    <div className="portfolio-story" role="group" aria-label="Do problema à solução / From problem to solution">
       <div className="portfolio-story-scene" key={active}>
         <div className="portfolio-story-top">
           <span className="portfolio-story-index">0{active + 1} / 03</span>
@@ -62,7 +62,7 @@ export function PortfolioStory() {
           <Copy {...project.process} />
         </div>
       </div>
-      <div className="portfolio-story-controls" role="group" aria-label="Projetos">
+      <div className="portfolio-story-controls" role="group" aria-label="Projetos / Projects">
         {STORY_PROJECTS.map((item, index) => (
           <button key={item.name} type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
             {item.name}

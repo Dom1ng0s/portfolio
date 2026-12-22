@@ -111,13 +111,13 @@ export default function Page() {
       <div className="container">
         <div>
           <p className="next-label"><span lang="pt">Próximo projeto</span><span lang="en">Next project</span></p>
-          <h2><Link href="/projetos/radar-de-vagas/">Radar de Vagas →</Link></h2>
-          <p><span lang="pt">Cinco agentes que varrem ATSs e editais, descartam por critério escrito e só avisam quando há ação pendente.</span><span lang="en">Five agents that sweep ATSs and public calls, rule postings out by written criteria, and speak up only when something needs doing.</span></p>
+          <h2><Link href="/projetos/vitrineic/">VitrineIC →</Link></h2>
+          <p><span lang="pt">Plataforma do Instituto de Computação que liga projetos e estudantes a quem precisa de software.</span><span lang="en">The Institute of Computing’s platform connecting projects and students to people who need software.</span></p>
           <p className="minor-links"><Link href="/#projetos"><span lang="pt">Ver todos os projetos</span><span lang="en">See all projects</span></Link></p>
         </div>
         <div>
           <h2><span lang="pt">Vamos conversar</span><span lang="en">Let’s talk</span></h2>
-          <p><span lang="pt">Estou procurando estágio em desenvolvimento, remoto ou presencial em Maceió. Se quiser falar sobre este projeto ou sobre uma vaga, é só escrever.</span><span lang="en">I’m looking for a development internship, remote or on-site in Maceió. If you want to talk about this project or about a role, just write.</span></p>
+          <p><span lang="pt">Procuro estágio em TI: remoto, 30h semanais, ou presencial em Maceió. Se quiser falar sobre este projeto ou sobre uma vaga, é só escrever.</span><span lang="en">I’m looking for an IT internship: remote, 30 hours a week, or on-site in Maceió. If you want to talk about this project or about a role, just write.</span></p>
           <div className="actions">
             <a className="btn btn-primary" href="mailto:odomingosdavi@gmail.com"><span lang="pt">Enviar e-mail</span><span lang="en">Send an email</span></a>
             <a className="btn" href="https://www.linkedin.com/in/davidomingosdeoliveira/" rel="noopener">LinkedIn</a>

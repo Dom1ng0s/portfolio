@@ -13,18 +13,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "Davi Oliveira · Fullstack Developer",
   description:
-    "Davi Domingos de Oliveira, desenvolvedor fullstack e estudante de Ciência da Computação na UFAL. Projetos em Django, React, Flask e SQL.",
+    "Desenvolvedor fullstack, estudante de Computação na UFAL e desenvolvedor web no GEDO. Automação e IA como diferencial. Disponível para estágio.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     title: "Davi Oliveira · Fullstack Developer",
-    description: "Sistemas web de ponta a ponta, do banco de dados à interface.",
+    description: "Sistemas web de ponta a ponta para problemas reais. Disponível para estágio em TI.",
     url: "/",
-    images: [`${SITE}/assets/img/profile.jpg`],
+    images: [{ url: `${SITE}/assets/img/og.png`, width: 1200, height: 630, alt: "Davi Domingos de Oliveira, Fullstack Developer" }],
     locale: "pt_BR",
     alternateLocale: "en_US",
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image" },
   icons: { icon: [{ url: "/hexagon-letter-d.svg", type: "image/svg+xml" }] },
 };
 

@@ -34,9 +34,9 @@ const PAGES = [
 const CASES = [
   { href: "/projetos/rastria/", label: "RastrIA" },
   { href: "/projetos/vitrineic/", label: "VitrineIC" },
+  { href: "/projetos/radar-de-vagas/", label: "Radar de Vagas" },
   { href: "/projetos/sistema-gado/", label: "Sistema-Gado" },
   { href: "/projetos/gado-scraper/", label: "Gado-Scraper" },
-  { href: "/projetos/radar-de-vagas/", label: "Radar de Vagas" },
 ];
 
 export function CommandPalette() {
