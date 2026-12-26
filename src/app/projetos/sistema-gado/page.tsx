@@ -122,6 +122,7 @@ WHERE a.deleted_at IS NULL;`}</code></pre>
             </tbody></table>
             <p lang="pt">O painel lista direto os brincos dos 17 animais abaixo do GMD mínimo, algo que a planilha não mostrava.</p>
             <p lang="en">The dashboard lists the ear tags of the 17 animals below minimum ADG, something the spreadsheet never showed.</p>
+            <figure><video src="/assets/video/sistema-gado.mp4" poster="/assets/video/sistema-gado-poster.jpg" width="1280" height="720" style={{ maxWidth: "100%", height: "auto" }} controls muted playsInline preload="none" aria-label="Vídeo com as telas de rebanho e financeiro do Sistema-Gado" /><figcaption><span lang="pt">O sistema em 13 segundos.</span><span lang="en">The system in 13 seconds (captions in Portuguese).</span></figcaption></figure>
             <figure><img src="/assets/img/sistema-gado/rebanho.webp"
               srcSet="/assets/img/sistema-gado/rebanho-700.webp 700w, /assets/img/sistema-gado/rebanho.webp 1400w"
               sizes="(min-width: 900px) 698px, calc(100vw - 32px)" alt="Tela de rebanho do Sistema-Gado" width="1400" height="900" loading="lazy" /><figcaption><span lang="pt">Tela de rebanho.</span><span lang="en">Herd screen.</span></figcaption></figure>

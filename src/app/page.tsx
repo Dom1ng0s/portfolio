@@ -495,6 +495,16 @@ export default function Home() {
                     <li>Git</li>
                   </ul>
                 </div>
+                <div className="stack-group">
+                  <strong>
+                    <span lang="pt">Cursos da Anthropic</span>
+                    <span lang="en">Anthropic courses</span>
+                  </strong>
+                  <ul className="tags">
+                    <li>Claude 101</li>
+                    <li>Claude Code 101</li>
+                  </ul>
+                </div>
                 <p className="lang-note">
                   <span lang="pt">
                     Idiomas: português (nativo), inglês (avançado), espanhol

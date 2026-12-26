@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.tsx --public-dir=../public",
+    "render": "remotion render src/index.tsx sistema-gado ../public/assets/video/sistema-gado.mp4 --public-dir=../public --crf=26",
+    "poster": "remotion still src/index.tsx sistema-gado ../public/assets/video/sistema-gado-poster.jpg --public-dir=../public --frame=130 --image-format=jpeg"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "remotion": "^4.0.551"
+  }
+}

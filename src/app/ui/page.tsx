@@ -19,6 +19,7 @@ import { StatCard } from "@/components/ui/stat-card";
 import { ShineCard } from "@/components/ui/shine";
 import { MantineDemo } from "@/components/ui/mantine-demo";
 import { openPalette } from "@/components/command-palette";
+import { PolymorphTrace } from "@/components/ui/polymorph-trace";
 
 function Block({
   name,
@@ -49,6 +50,13 @@ export default function UiPage() {
         página existe para conferir que funcionam aqui dentro, com os tokens de
         cor do site e nos dois temas. Não está no menu nem na busca.
       </p>
+
+      <Block
+        name="affectui: fluxo do Polymorph"
+        what="Protótipo com o Tool Call Card do affectui (MIT, copiado para src/components/affectui). Cada cartão abre e mostra o que a etapa recebe e devolve."
+      >
+        <PolymorphTrace />
+      </Block>
 
       <Block
         name="shadcn/ui + Radix"
